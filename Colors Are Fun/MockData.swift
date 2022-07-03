@@ -1,0 +1,20 @@
+struct MockData {
+    static let colorGrid1 = ColorGridModel(rows: 5,
+                                           columns: 5,
+                                           colorStops: GridColorStopModel(topLeft: RGBColor(red: 2,
+                                                                                            green: 22,
+                                                                                            blue: 122),
+                                                                          topRight: RGBColor(red: 27,
+                                                                                             green: 212,
+                                                                                             blue: 245),
+                                                                          bottomLeft: RGBColor(red: 73,
+                                                                                               green: 0,
+                                                                                               blue: 163),
+                                                                          bottomRight: RGBColor(red: 182,
+                                                                                                green: 47,
+                                                                                                blue: 250)),
+                                           lockedIndexes: [GridIndex(row: 0, column: 0),
+                                                           GridIndex(row: 0, column: 4),
+                                                           GridIndex(row: 4, column: 0),
+                                                           GridIndex(row: 4, column: 4)])
+}

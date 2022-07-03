@@ -8,34 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
-    let solvedColorGrid: [[RGBColor]]
-    @State var activeGrid: [[RGBColor]]
+    private let gridModel: ColorGridModel
+    @State private var activeGrid: [[RGBColor]]
 
     init() {
-        let topRightColor = RGBColor(red: 27, green: 212, blue: 245)
-        let topLeftColor = RGBColor(red: 2, green: 22, blue: 122)
-        let bottomRightColor = RGBColor(red: 182, green: 47, blue: 250)
-        let bottomLeftColor = RGBColor(red: 73, green: 0, blue: 163)
-        let columnCount = 6
-        let rowCount = 6
-        solvedColorGrid = {
-            let topRow = Self.getColorStops(startColor: topLeftColor, endColor: topRightColor, stops: columnCount)
-            let bottomRow = Self.getColorStops(startColor: bottomLeftColor, endColor: bottomRightColor, stops: columnCount)
-            return topRow.indices.compactMap { index in
-                guard bottomRow.indices.contains(index)
-                else { return nil }
-                return Self.getColorStops(startColor: topRow[index], endColor: bottomRow[index], stops: rowCount)
-            }
-        }()
-        _activeGrid = State(initialValue: solvedColorGrid)
+        self.gridModel = MockData.colorGrid1
+        _activeGrid = State(initialValue: MockData.colorGrid1.solvedGrid)
     }
 
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(activeGrid, id: \.self) { column in
-                VStack(spacing: 0) {
-                    ForEach(column, id: \.self) { color in
-                        Color(rgbColor: color)
+        VStack(spacing: 0) {
+            ForEach(activeGrid.indices, id: \.self) { row in
+                HStack(spacing: 0) {
+                    ForEach(activeGrid[row].indices, id: \.self) { column in
+                        ZStack(alignment: .center) {
+                            Color(rgbColor: activeGrid[row][column])
+                            if indexIsLocked(row: row, column: column) {
+                                Circle()
+                                    .frame(height: 10)
+                                    .aspectRatio(contentMode: .fit)
+                            }
+                        }
                     }
                 }
             }
@@ -49,15 +42,66 @@ struct ContentView: View {
     }
 
     func shuffleGrid() {
-        let flatGrid = activeGrid.joined().shuffled()
-        let strides = stride(from: flatGrid.startIndex, to: flatGrid.endIndex, by: 6)
-        let newGrid = strides.map {
-            Array(flatGrid[$0 ..< min($0 + 6, flatGrid.count)])
+        // flatten the active grid
+        var editingGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
+        var lockedColorIndices = [(RGBColor, Int)]()
+        // grab colors from locked indices, set to nil
+        for index in gridModel.lockedIndexes
+            .map({
+                $0.row * gridModel.columns + $0.column
+            })
+        where editingGrid.indices.contains(index) {
+            guard let color = editingGrid[index]
+            else { continue }
+            editingGrid[index] = nil
+            lockedColorIndices.append((color, index))
         }
-        activeGrid = newGrid
+        // remove nil colors and shuffle
+        var shuffledGrid: [RGBColor] = editingGrid.compactMap{ $0 }.shuffled()
+        // reinsert locked colors at their indices
+        for (color, index) in lockedColorIndices {
+            shuffledGrid.insert(color, at: index)
+        }
+        // chunk the flattened grid back into an array of rows
+        activeGrid = stride(from: shuffledGrid.startIndex,
+                            to: shuffledGrid.endIndex,
+                            by: gridModel.columns)
+        .map {
+            Array(shuffledGrid[$0 ..< min($0 + gridModel.columns, shuffledGrid.count)])
+        }
     }
 
-    private static func getColorStops(startColor: RGBColor, endColor: RGBColor, stops: Int) -> [RGBColor] {
+    private func indexIsLocked(row: Int, column: Int) -> Bool {
+        gridModel.lockedIndexes.contains {
+            $0.row == row && $0.column == column
+        }
+    }
+}
+
+struct RGBColor: Hashable {
+    let red: Double
+    let green: Double
+    let blue: Double
+}
+
+struct ColorGridModel {
+    let rows: Int
+    let columns: Int
+    let colorStops: GridColorStopModel
+    let lockedIndexes: [GridIndex]
+
+    var solvedGrid: [[RGBColor]] {
+        let topRow = getColorStops(startColor: colorStops.topLeft, endColor: colorStops.topRight, stops: columns)
+        let bottomRow = getColorStops(startColor: colorStops.bottomLeft, endColor: colorStops.bottomRight, stops: columns)
+        return (0 ..< columns).compactMap { column in
+            guard topRow.indices.contains(column),
+                  bottomRow.indices.contains(column)
+            else { return nil }
+            return getColorStops(startColor: topRow[column], endColor: bottomRow[column], stops: rows)
+        }
+    }
+
+    private func getColorStops(startColor: RGBColor, endColor: RGBColor, stops: Int) -> [RGBColor] {
         var array = [RGBColor]()
         for index in 0 ... stops - 1 {
             let multiplier = (1 / Double(stops - 1)) * Double(index)
@@ -70,10 +114,21 @@ struct ContentView: View {
     }
 }
 
-struct RGBColor: Hashable {
-    let red: Double
-    let green: Double
-    let blue: Double
+struct GridColorStopModel {
+    let topLeft: RGBColor
+    let topRight: RGBColor
+    let bottomLeft: RGBColor
+    let bottomRight: RGBColor
+}
+
+struct ColorStop {
+    let color: RGBColor
+    let index: GridIndex
+}
+
+struct GridIndex {
+    let row: Int
+    let column: Int
 }
 
 extension Color {
