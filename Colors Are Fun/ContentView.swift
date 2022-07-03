@@ -17,6 +17,25 @@ struct ContentView: View {
     }
 
     var body: some View {
+        VStack {
+            colorGrid
+            shuffleButton
+        }
+    }
+
+    private var shuffleButton: some View {
+        Button {
+            shuffleGrid()
+        } label: {
+            Text("Shuffle")
+                .foregroundColor(.white)
+                .padding()
+                .background(Color.blue)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private var colorGrid: some View {
         VStack(spacing: 0) {
             ForEach(activeGrid.indices, id: \.self) { row in
                 HStack(spacing: 0) {
@@ -34,14 +53,9 @@ struct ContentView: View {
             }
         }
         .aspectRatio(contentMode: .fit)
-        .onTapGesture {
-            withAnimation {
-                shuffleGrid()
-            }
-        }
     }
 
-    func shuffleGrid() {
+    private func shuffleGrid() {
         // flatten the active grid
         var editingGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
         var lockedColorIndices = [(RGBColor, Int)]()
