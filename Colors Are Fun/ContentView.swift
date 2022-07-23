@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     private let gridModel: ColorGridModel
-    private let backgroundColor = Color.black
+    private let backgroundColor = RGBColor(red: 0, green: 0, blue: 0)
     @State private var activeGrid: [[RGBColor]]
     @State private var isComplete = false
     @State private var selectedIndex: GridIndex?
@@ -31,7 +31,7 @@ struct ContentView: View {
         }
         .foregroundColor(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(backgroundColor.ignoresSafeArea())
+        .background(Color(rgbColor: backgroundColor).ignoresSafeArea())
     }
 
     private var shuffleButton: some View {
@@ -65,7 +65,7 @@ struct ContentView: View {
                                 }
                                 .scaleEffect(selectionScale)
                                 .animation(pulseAnimation, value: selectedIndex)
-                                .border(isSelected ? backgroundColor : .clear)
+                                .border(isSelected ? Color(rgbColor: backgroundColor) : .clear)
                             if isLocked {
                                 dotOverlay
                             }
@@ -102,9 +102,18 @@ struct ContentView: View {
     }
 
     private func swap(_ a: GridIndex, _ b: GridIndex) {
-        let temp = activeGrid[b.row][b.column]
-        activeGrid[b.row][b.column] = activeGrid[a.row][a.column]
-        activeGrid[a.row][a.column] = temp
+        let color1 = activeGrid[b.row][b.column]
+        let color2 = activeGrid[a.row][a.column]
+
+        withAnimation(.linear(duration: 0.2)) {
+            activeGrid[a.row][a.column] = backgroundColor
+            activeGrid[b.row][b.column] = backgroundColor
+        }
+
+        withAnimation(.linear(duration: 0.5).delay(0.2)) {
+            activeGrid[a.row][a.column] = color1
+            activeGrid[b.row][b.column] = color2
+        }
         moves += 1
     }
 
