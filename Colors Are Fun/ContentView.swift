@@ -10,6 +10,9 @@ import SwiftUI
 struct ContentView: View {
     private let gridModel: ColorGridModel
     @State private var activeGrid: [[RGBColor]]
+    @State private var isComplete = false
+    @State private var selectedIndex: GridIndex?
+    @State private var moves = 0
 
     init() {
         self.gridModel = MockData.colorGrid1
@@ -20,7 +23,14 @@ struct ContentView: View {
         VStack {
             colorGrid
             shuffleButton
+            Text("Moves made: \(moves)")
+            if isComplete {
+                Text("Yay you finished it!")
+            }
         }
+        .foregroundColor(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.black.ignoresSafeArea())
     }
 
     private var shuffleButton: some View {
@@ -35,17 +45,47 @@ struct ContentView: View {
         }
     }
 
+    private func select(index: GridIndex) {
+        if let selectedIndex = selectedIndex {
+            if selectedIndex != index {
+                swap(selectedIndex, index)
+                checkForCompletion()
+            }
+            self.selectedIndex = nil
+        } else {
+            selectedIndex = index
+        }
+    }
+
+    private func swap(_ a: GridIndex, _ b: GridIndex) {
+        let temp = activeGrid[b.row][b.column]
+        activeGrid[b.row][b.column] = activeGrid[a.row][a.column]
+        activeGrid[a.row][a.column] = temp
+        moves += 1
+    }
+
+    private func checkForCompletion() {
+        isComplete = activeGrid == gridModel.solvedGrid
+    }
+
     private var colorGrid: some View {
         VStack(spacing: 0) {
             ForEach(activeGrid.indices, id: \.self) { row in
                 HStack(spacing: 0) {
                     ForEach(activeGrid[row].indices, id: \.self) { column in
+                        let gridIndex = GridIndex(row: row, column: column)
                         ZStack(alignment: .center) {
-                            Color(rgbColor: activeGrid[row][column])
-                            if indexIsLocked(row: row, column: column) {
+                            getColor(at: gridIndex)
+                                .onTapGesture {
+                                    select(index: gridIndex)
+                                }
+                                .scaleEffect(selectedIndex == gridIndex ? 0.8 : 1)
+                            if gridModel.lockedIndexes.contains(gridIndex),
+                               !isComplete {
                                 Circle()
                                     .frame(height: 10)
                                     .aspectRatio(contentMode: .fit)
+                                    .foregroundColor(.black)
                             }
                         }
                     }
@@ -53,6 +93,16 @@ struct ContentView: View {
             }
         }
         .aspectRatio(contentMode: .fit)
+    }
+
+    private func getColor(at index: GridIndex) -> some View {
+        Color(rgbColor: activeGrid[index.row][index.column])
+    }
+
+    private func animation(for index: GridIndex) -> Animation? {
+        guard selectedIndex == index
+        else { return nil }
+        return .easeInOut(duration: 1).repeatForever()
     }
 
     private func shuffleGrid() {
@@ -83,6 +133,8 @@ struct ContentView: View {
         .map {
             Array(shuffledGrid[$0 ..< min($0 + gridModel.columns, shuffledGrid.count)])
         }
+        moves = 0
+        isComplete = false
     }
 
     private func indexIsLocked(row: Int, column: Int) -> Bool {
@@ -140,7 +192,7 @@ struct ColorStop {
     let index: GridIndex
 }
 
-struct GridIndex {
+struct GridIndex: Hashable {
     let row: Int
     let column: Int
 }
@@ -157,5 +209,15 @@ extension Color {
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
+    }
+}
+
+extension Animation {
+    func `repeat`(while expression: Bool, autoreverses: Bool = true) -> Animation {
+        if expression {
+            return self.repeatForever(autoreverses: autoreverses)
+        } else {
+            return self
+        }
     }
 }
