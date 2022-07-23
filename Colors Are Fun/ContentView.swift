@@ -46,6 +46,44 @@ struct ContentView: View {
         }
     }
 
+    private var colorGrid: some View {
+        VStack(spacing: 0) {
+            ForEach(activeGrid.indices, id: \.self) { row in
+                HStack(spacing: 0) {
+                    ForEach(activeGrid[row].indices, id: \.self) { column in
+                        let gridIndex = GridIndex(row: row, column: column)
+                        let isSelected = selectedIndex == gridIndex
+                        let isLocked = gridModel.lockedIndexes.contains(gridIndex) &&
+                        !isComplete
+                        let pulseAnimation: Animation = isSelected ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: 0.1)
+                        let selectionScale: CGFloat = isSelected ? 0.6 : 1
+
+                        ZStack(alignment: .center) {
+                            getColor(at: gridIndex)
+                                .onTapGesture {
+                                    select(index: gridIndex)
+                                }
+                                .scaleEffect(selectionScale)
+                                .animation(pulseAnimation, value: selectedIndex)
+                                .border(isSelected ? backgroundColor : .clear)
+                            if isLocked {
+                                dotOverlay
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .aspectRatio(contentMode: .fit)
+    }
+
+    private var dotOverlay: some View {
+        Circle()
+            .frame(height: 10)
+            .aspectRatio(contentMode: .fit)
+            .foregroundColor(.black)
+    }
+
     private func select(index: GridIndex) {
         guard !gridModel.lockedIndexes.contains(index)
         else {
@@ -72,34 +110,6 @@ struct ContentView: View {
 
     private func checkForCompletion() {
         isComplete = activeGrid == gridModel.solvedGrid
-    }
-
-    private var colorGrid: some View {
-        VStack(spacing: 0) {
-            ForEach(activeGrid.indices, id: \.self) { row in
-                HStack(spacing: 0) {
-                    ForEach(activeGrid[row].indices, id: \.self) { column in
-                        let gridIndex = GridIndex(row: row, column: column)
-                        ZStack(alignment: .center) {
-                            getColor(at: gridIndex)
-                                .onTapGesture {
-                                    select(index: gridIndex)
-                                }
-                                .scaleEffect(selectedIndex == gridIndex ? 0.8 : 1)
-                                .animation(selectedIndex == gridIndex ? .easeInOut(duration: 1.0).repeatForever() : .easeInOut(duration: 0.1), value: selectedIndex)
-                            if gridModel.lockedIndexes.contains(gridIndex),
-                               !isComplete {
-                                Circle()
-                                    .frame(height: 10)
-                                    .aspectRatio(contentMode: .fit)
-                                    .foregroundColor(.black)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        .aspectRatio(contentMode: .fit)
     }
 
     private func getColor(at index: GridIndex) -> some View {
