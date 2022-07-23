@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     private let gridModel: ColorGridModel
+    private let backgroundColor = Color.black
     @State private var activeGrid: [[RGBColor]]
     @State private var isComplete = false
     @State private var selectedIndex: GridIndex?
@@ -30,7 +31,7 @@ struct ContentView: View {
         }
         .foregroundColor(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.ignoresSafeArea())
+        .background(backgroundColor.ignoresSafeArea())
     }
 
     private var shuffleButton: some View {
@@ -46,6 +47,11 @@ struct ContentView: View {
     }
 
     private func select(index: GridIndex) {
+        guard !gridModel.lockedIndexes.contains(index)
+        else {
+            // shake animation
+            return
+        }
         if let selectedIndex = selectedIndex {
             if selectedIndex != index {
                 swap(selectedIndex, index)
@@ -80,6 +86,7 @@ struct ContentView: View {
                                     select(index: gridIndex)
                                 }
                                 .scaleEffect(selectedIndex == gridIndex ? 0.8 : 1)
+                                .animation(selectedIndex == gridIndex ? .easeInOut(duration: 1.0).repeatForever() : .easeInOut(duration: 0.1), value: selectedIndex)
                             if gridModel.lockedIndexes.contains(gridIndex),
                                !isComplete {
                                 Circle()
