@@ -63,13 +63,13 @@
 		CC0420C928701F3A009A5F19 /* Colors Are Fun */ = {
 			isa = PBXGroup;
 			children = (
+				CC7A7805288CE7B9002C97DD /* Data */,
 				CC7A77FE288CD206002C97DD /* Views */,
 				CC7A77F9288CD157002C97DD /* Extensions */,
 				CC7A77F8288CD150002C97DD /* Models */,
 				CC0420CA28701F3A009A5F19 /* Colors_Are_FunApp.swift */,
 				CC0420CE28701F40009A5F19 /* Assets.xcassets */,
 				CC0420D028701F40009A5F19 /* Preview Content */,
-				CC0420D828711D32009A5F19 /* MockData.swift */,
 			);
 			path = "Colors Are Fun";
 			sourceTree = "<group>";
@@ -107,6 +107,14 @@
 				CC7A7803288CE198002C97DD /* ColorGridView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		CC7A7805288CE7B9002C97DD /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				CC0420D828711D32009A5F19 /* MockData.swift */,
+			);
+			path = Data;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
