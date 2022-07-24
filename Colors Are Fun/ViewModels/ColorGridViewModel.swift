@@ -60,21 +60,11 @@ class ColorGridViewModel: ObservableObject {
 
     func shuffleGrid() {
         // flatten the active grid
-        var editingGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
-        var lockedColorIndices = [(RGBColor, Int)]()
+        var flatGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
         // grab colors from locked indices, set to nil
-        for index in gridModel.lockedIndexes
-            .map({
-                $0.row * gridModel.columns + $0.column
-            })
-        where editingGrid.indices.contains(index) {
-            guard let color = editingGrid[index]
-            else { continue }
-            editingGrid[index] = nil
-            lockedColorIndices.append((color, index))
-        }
+        let lockedColorIndices = popLockedColors(from: &flatGrid)
         // remove nil colors and shuffle
-        var shuffledFlatGrid: [RGBColor] = editingGrid.compactMap{ $0 }.shuffled()
+        var shuffledFlatGrid: [RGBColor] = flatGrid.compactMap{ $0 }.shuffled()
         // reinsert locked colors at their indices
         for (color, index) in lockedColorIndices {
             shuffledFlatGrid.insert(color, at: index)
@@ -122,5 +112,20 @@ class ColorGridViewModel: ObservableObject {
             self?.moves = 0
             self?.isActive = true
         }
+    }
+
+    private func popLockedColors(from flatGrid: inout [RGBColor?]) -> [(RGBColor, Int)] {
+        var lockedColorIndices = [(RGBColor, Int)]()
+        for index in gridModel.lockedIndexes
+            .map({
+                $0.row * gridModel.columns + $0.column
+            })
+        where flatGrid.indices.contains(index) {
+            guard let color = flatGrid[index]
+            else { continue }
+            flatGrid[index] = nil
+            lockedColorIndices.append((color, index))
+        }
+        return lockedColorIndices
     }
 }
