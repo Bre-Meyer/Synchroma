@@ -10,11 +10,11 @@ import SwiftUI
 struct ContentView: View {
     private let gridModel: ColorGridModel
     private let backgroundColor = RGBColor(red: 0, green: 0, blue: 0)
+    private let resetDuration: CGFloat = 0.1
     @State private var activeGrid: [[RGBColor]]
     @State private var isComplete = false
     @State private var selectedIndex: GridIndex?
     @State private var moves = 0
-    @State private var wrongTaps = false
 
     init() {
         self.gridModel = MockData.colorGrid1
@@ -56,16 +56,18 @@ struct ContentView: View {
                         let isSelected = selectedIndex == gridIndex
                         let isLocked = gridModel.lockedIndexes.contains(gridIndex) &&
                         !isComplete
-                        let pulseAnimation: Animation = isSelected ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: 0.1)
-                        let selectionScale: CGFloat = isSelected ? 0.6 : 1
+                        let pulseAnimation: Animation = isSelected && !isLocked ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: resetDuration)
+                        let selectionScale: CGFloat = isSelected && !isLocked ? 0.6 : 1
+                        let rotationAngle: Angle = isSelected && isLocked ? .degrees(15) : .zero
 
                         ZStack(alignment: .center) {
                             getColor(at: gridIndex)
                                 .onTapGesture {
                                     select(index: gridIndex)
                                 }
-                                .border(isSelected ? Color(rgbColor: backgroundColor) : .clear)
+                                .border(isSelected && !isLocked ? Color(rgbColor: backgroundColor) : .clear)
                                 .scaleEffect(selectionScale)
+                                .rotationEffect(rotationAngle)
                                 .animation(pulseAnimation, value: selectedIndex)
                             if isLocked {
                                 dotOverlay
@@ -86,19 +88,19 @@ struct ContentView: View {
     }
 
     private func select(index: GridIndex) {
-        guard !gridModel.lockedIndexes.contains(index)
-        else {
-            // shake animation
-            wrongTaps.toggle()
-            withAnimation(.default.delay(0.6)) {
-                wrongTaps.toggle()
+        if gridModel.lockedIndexes.contains(index) {
+            selectedIndex = index
+            DispatchQueue.main.asyncAfter(deadline: .now() + resetDuration) {
+                selectedIndex = nil
             }
-            return
-        }
-        if let selectedIndex = selectedIndex {
+        } else if let selectedIndex = selectedIndex {
             if selectedIndex != index {
-                swap(selectedIndex, index)
-                checkForCompletion()
+                if gridModel.lockedIndexes.contains(selectedIndex) {
+                    self.selectedIndex = index
+                } else {
+                    swap(selectedIndex, index)
+                    checkForCompletion()
+                }
             }
             self.selectedIndex = nil
         } else {
