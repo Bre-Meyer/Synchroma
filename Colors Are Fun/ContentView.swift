@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var isComplete = false
     @State private var selectedIndex: GridIndex?
     @State private var moves = 0
+    @State private var wrongTaps = false
 
     init() {
         self.gridModel = MockData.colorGrid1
@@ -63,9 +64,9 @@ struct ContentView: View {
                                 .onTapGesture {
                                     select(index: gridIndex)
                                 }
+                                .border(isSelected ? Color(rgbColor: backgroundColor) : .clear)
                                 .scaleEffect(selectionScale)
                                 .animation(pulseAnimation, value: selectedIndex)
-                                .border(isSelected ? Color(rgbColor: backgroundColor) : .clear)
                             if isLocked {
                                 dotOverlay
                             }
@@ -88,6 +89,10 @@ struct ContentView: View {
         guard !gridModel.lockedIndexes.contains(index)
         else {
             // shake animation
+            wrongTaps.toggle()
+            withAnimation(.default.delay(0.6)) {
+                wrongTaps.toggle()
+            }
             return
         }
         if let selectedIndex = selectedIndex {
