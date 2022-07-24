@@ -17,6 +17,7 @@
 		CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */; };
 		CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */; };
 		CC7A7804288CE198002C97DD /* ColorGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ColorGridView.swift */; };
+		CC7A7808288CE873002C97DD /* ColorGridViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7807288CE873002C97DD /* ColorGridViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 		CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color + Extensions.swift"; sourceTree = "<group>"; };
 		CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation + Extensions.swift"; sourceTree = "<group>"; };
 		CC7A7803288CE198002C97DD /* ColorGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridView.swift; sourceTree = "<group>"; };
+		CC7A7807288CE873002C97DD /* ColorGridViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +65,7 @@
 		CC0420C928701F3A009A5F19 /* Colors Are Fun */ = {
 			isa = PBXGroup;
 			children = (
+				CC7A7806288CE850002C97DD /* ViewModels */,
 				CC7A7805288CE7B9002C97DD /* Data */,
 				CC7A77FE288CD206002C97DD /* Views */,
 				CC7A77F9288CD157002C97DD /* Extensions */,
@@ -115,6 +118,14 @@
 				CC0420D828711D32009A5F19 /* MockData.swift */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		CC7A7806288CE850002C97DD /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				CC7A7807288CE873002C97DD /* ColorGridViewModel.swift */,
+			);
+			path = ViewModels;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -195,6 +206,7 @@
 				CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */,
 				CC7A7804288CE198002C97DD /* ColorGridView.swift in Sources */,
 				CC7A77FB288CD177002C97DD /* RGBColor.swift in Sources */,
+				CC7A7808288CE873002C97DD /* ColorGridViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
