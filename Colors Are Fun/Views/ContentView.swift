@@ -53,26 +53,10 @@ struct ContentView: View {
                 HStack(spacing: 0) {
                     ForEach(activeGrid[row].indices, id: \.self) { column in
                         let gridIndex = GridIndex(row: row, column: column)
-                        let isSelected = selectedIndex == gridIndex
-                        let isLocked = gridModel.lockedIndexes.contains(gridIndex) &&
-                        !isComplete
-                        let pulseAnimation: Animation = isSelected && !isLocked ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: resetDuration)
-                        let selectionScale: CGFloat = isSelected && !isLocked ? 0.6 : 1
-                        let rotationAngle: Angle = isSelected && isLocked ? .degrees(15) : .zero
-
-                        ZStack(alignment: .center) {
-                            getColor(at: gridIndex)
-                                .onTapGesture {
-                                    select(index: gridIndex)
-                                }
-                                .border(isSelected && !isLocked ? Color(rgbColor: backgroundColor) : .clear)
-                                .scaleEffect(selectionScale)
-                                .rotationEffect(rotationAngle)
-                                .animation(pulseAnimation, value: selectedIndex)
-                            if isLocked {
-                                dotOverlay
-                            }
-                        }
+                        colorCell(for: gridIndex,
+                                  isSelected: selectedIndex == gridIndex,
+                                  isLocked: gridModel.lockedIndexes.contains(gridIndex) &&
+                                  !isComplete)
                     }
                 }
             }
@@ -85,6 +69,26 @@ struct ContentView: View {
             .frame(height: 10)
             .aspectRatio(contentMode: .fit)
             .foregroundColor(.black)
+    }
+
+    private func colorCell(for gridIndex: GridIndex, isSelected: Bool, isLocked: Bool) -> some View {
+        let pulseAnimation: Animation = isSelected && !isLocked ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: resetDuration)
+        let selectionScale: CGFloat = isSelected && !isLocked ? 0.6 : 1
+        let rotationAngle: Angle = isSelected && isLocked ? .degrees(15) : .zero
+
+        return ZStack(alignment: .center) {
+            getColor(at: gridIndex)
+                .onTapGesture {
+                    select(index: gridIndex)
+                }
+                .border(isSelected && !isLocked ? Color(rgbColor: backgroundColor) : .clear)
+                .scaleEffect(selectionScale)
+                .rotationEffect(rotationAngle)
+                .animation(pulseAnimation, value: selectedIndex)
+            if isLocked {
+                dotOverlay
+            }
+        }
     }
 
     private func select(index: GridIndex) {
