@@ -37,8 +37,7 @@ struct ColorGridView: View {
                         let gridIndex = GridIndex(row: row, column: column)
                         colorCell(for: gridIndex,
                                   isSelected: viewModel.selectedIndex == gridIndex,
-                                  isLocked: viewModel.gridModel.lockedIndexes.contains(gridIndex) &&
-                                  !viewModel.isComplete)
+                                  isLocked: viewModel.gridModel.lockedIndexes.contains(gridIndex))
                     }
                 }
             }
@@ -66,7 +65,7 @@ struct ColorGridView: View {
                 .scaleEffect(selectionScale)
                 .rotationEffect(rotationAngle)
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
-            if isLocked {
+            if isLocked && !viewModel.isComplete {
                 dotOverlay
             }
         }

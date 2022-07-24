@@ -117,9 +117,9 @@ class ColorGridViewModel: ObservableObject {
         }
 
         // reenable grid and rest moves and completion after animation
+        isComplete = false
         DispatchQueue.main.asyncAfter(deadline: .now() + animationDelay) { [weak self] in
             self?.moves = 0
-            self?.isComplete = false
             self?.isActive = true
         }
     }
