@@ -13,8 +13,10 @@ struct ContentView: View {
     private let resetDuration: CGFloat = 0.1
     @State private var activeGrid: [[RGBColor]]
     @State private var isComplete = false
+    @State private var isActive = false
     @State private var selectedIndex: GridIndex?
     @State private var moves = 0
+    private var gridIsEnabled: Bool { isActive && !isComplete }
 
     init() {
         self.gridModel = MockData.colorGrid1
@@ -38,6 +40,9 @@ struct ContentView: View {
     private var shuffleButton: some View {
         Button {
             shuffleGrid()
+            moves = 0
+            isComplete = false
+            isActive = true
         } label: {
             Text("Shuffle")
                 .foregroundColor(.white)
@@ -79,7 +84,9 @@ struct ContentView: View {
         return ZStack(alignment: .center) {
             getColor(at: gridIndex)
                 .onTapGesture {
-                    select(index: gridIndex)
+                    if gridIsEnabled {
+                        select(index: gridIndex)
+                    }
                 }
                 .border(isSelected && !isLocked ? Color(rgbColor: backgroundColor) : .clear)
                 .scaleEffect(selectionScale)
@@ -170,8 +177,6 @@ struct ContentView: View {
         .map {
             Array(shuffledGrid[$0 ..< min($0 + gridModel.columns, shuffledGrid.count)])
         }
-        moves = 0
-        isComplete = false
     }
 
     private func indexIsLocked(row: Int, column: Int) -> Bool {
