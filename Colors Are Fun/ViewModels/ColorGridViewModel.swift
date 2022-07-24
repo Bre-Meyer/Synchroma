@@ -59,6 +59,47 @@ class ColorGridViewModel: ObservableObject {
     }
 
     func shuffleGrid() {
+        isActive = false
+        let shuffledGrid = getShuffledGrid()
+
+        // animate cells disapearing
+        var animationDelay: CGFloat = 0
+        let animationDuration: CGFloat = 0.5
+        let pauseAmount: CGFloat = 0.1
+
+        forEachUnlockedCell { row, column in
+            withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+                activeGrid[row][column] = nil
+            }
+            animationDelay += pauseAmount
+        }
+        // animate cells reappearing in shuffled order
+        forEachUnlockedCell { row, column in
+            withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+                activeGrid[row][column] = shuffledGrid[row][column]
+            }
+            animationDelay += pauseAmount
+        }
+
+        // reenable grid and rest moves and completion after animation
+        isComplete = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + animationDelay) { [weak self] in
+            self?.moves = 0
+            self?.isActive = true
+        }
+    }
+
+    private func forEachUnlockedCell(do closure: (Int, Int) -> Void) {
+        for row in activeGrid.indices {
+            for column in activeGrid[row].indices {
+                guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
+                else { continue }
+                closure(row, column)
+            }
+        }
+    }
+
+    private func getShuffledGrid() -> [[RGBColor]] {
         // flatten the active grid
         var flatGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
         // grab colors from locked indices, set to nil
@@ -70,47 +111,11 @@ class ColorGridViewModel: ObservableObject {
             shuffledFlatGrid.insert(color, at: index)
         }
         // chunk the flattened grid back into an array of rows
-        let shuffledGrid = stride(from: shuffledFlatGrid.startIndex,
+        return stride(from: shuffledFlatGrid.startIndex,
                             to: shuffledFlatGrid.endIndex,
                             by: gridModel.columns)
         .map {
             Array(shuffledFlatGrid[$0 ..< min($0 + gridModel.columns, shuffledFlatGrid.count)])
-        }
-        // disable grid
-        isActive = false
-        // animate cells disapearing
-        var animationDelay: CGFloat = 0
-        let animationDuration: CGFloat = 0.5
-        let pauseAmount: CGFloat = 0.1
-
-        for row in activeGrid.indices {
-            for column in activeGrid[row].indices {
-                guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
-                else { continue }
-                withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
-                    activeGrid[row][column] = nil
-                }
-                animationDelay += pauseAmount
-            }
-        }
-        // animate cells reappearing in shuffled order
-        for row in activeGrid.indices {
-            for column in activeGrid[row].indices {
-                guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
-                else { continue }
-                withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
-                    activeGrid[row][column] =
-                    shuffledGrid[row][column]
-                }
-                animationDelay += pauseAmount
-            }
-        }
-
-        // reenable grid and rest moves and completion after animation
-        isComplete = false
-        DispatchQueue.main.asyncAfter(deadline: .now() + animationDelay) { [weak self] in
-            self?.moves = 0
-            self?.isActive = true
         }
     }
 
