@@ -158,17 +158,46 @@ struct ColorGridView: View {
             lockedColorIndices.append((color, index))
         }
         // remove nil colors and shuffle
-        var shuffledGrid: [RGBColor] = editingGrid.compactMap{ $0 }.shuffled()
+        var shuffledFlatGrid: [RGBColor] = editingGrid.compactMap{ $0 }.shuffled()
         // reinsert locked colors at their indices
         for (color, index) in lockedColorIndices {
-            shuffledGrid.insert(color, at: index)
+            shuffledFlatGrid.insert(color, at: index)
         }
         // chunk the flattened grid back into an array of rows
-        activeGrid = stride(from: shuffledGrid.startIndex,
-                            to: shuffledGrid.endIndex,
+        let shuffledGrid = stride(from: shuffledFlatGrid.startIndex,
+                            to: shuffledFlatGrid.endIndex,
                             by: gridModel.columns)
         .map {
-            Array(shuffledGrid[$0 ..< min($0 + gridModel.columns, shuffledGrid.count)])
+            Array(shuffledFlatGrid[$0 ..< min($0 + gridModel.columns, shuffledFlatGrid.count)])
+        }
+
+        var animationDelay: CGFloat = 0
+        let animationDuration: CGFloat = 0.5
+        let pauseAmount: CGFloat = 0.1
+
+        // animate cells disapearing
+        for row in activeGrid.indices {
+            for column in activeGrid[row].indices {
+                guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
+                else { continue }
+                withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+                    activeGrid[row][column] = backgroundColor
+                }
+                animationDelay += pauseAmount
+            }
+        }
+
+        // animate cells reappearing in shuffled order
+        for row in activeGrid.indices {
+            for column in activeGrid[row].indices {
+                guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
+                else { continue }
+                withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+                    activeGrid[row][column] =
+                    shuffledGrid[row][column]
+                }
+                animationDelay += pauseAmount
+            }
         }
     }
 
