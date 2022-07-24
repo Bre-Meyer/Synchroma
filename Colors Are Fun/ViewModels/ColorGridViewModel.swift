@@ -1,13 +1,12 @@
 import SwiftUI
 
 class ColorGridViewModel: ObservableObject {
-    @Published var activeGrid: [[RGBColor]]
+    @Published var activeGrid: [[RGBColor?]]
     @Published var isComplete = false
     @Published var isActive = false
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
     let gridModel: ColorGridModel
-    let backgroundColor = RGBColor(red: 0, green: 0, blue: 0)
     let resetDuration: CGFloat = 0.1
     var gridIsEnabled: Bool { isActive && !isComplete }
     
@@ -43,8 +42,8 @@ class ColorGridViewModel: ObservableObject {
         let color2 = activeGrid[a.row][a.column]
 
         withAnimation(.linear(duration: 0.2)) {
-            activeGrid[a.row][a.column] = backgroundColor
-            activeGrid[b.row][b.column] = backgroundColor
+            activeGrid[a.row][a.column] = nil
+            activeGrid[b.row][b.column] = nil
         }
 
         withAnimation(.linear(duration: 0.5).delay(0.2)) {
@@ -99,7 +98,7 @@ class ColorGridViewModel: ObservableObject {
                 guard !gridModel.lockedIndexes.contains(GridIndex(row: row, column: column))
                 else { continue }
                 withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
-                    activeGrid[row][column] = backgroundColor
+                    activeGrid[row][column] = nil
                 }
                 animationDelay += pauseAmount
             }

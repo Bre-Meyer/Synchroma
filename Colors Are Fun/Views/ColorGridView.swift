@@ -14,7 +14,7 @@ struct ColorGridView: View {
         }
         .foregroundColor(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(rgbColor: viewModel.backgroundColor).ignoresSafeArea())
+        .background(Color.black.ignoresSafeArea())
     }
 
     private var shuffleButton: some View {
@@ -63,7 +63,6 @@ struct ColorGridView: View {
                 .onTapGesture {
                     viewModel.select(index: gridIndex)
                 }
-                .border(isSelected && !isLocked ? Color(rgbColor: viewModel.backgroundColor) : .clear)
                 .scaleEffect(selectionScale)
                 .rotationEffect(rotationAngle)
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
