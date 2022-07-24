@@ -1,20 +1,25 @@
 import SwiftUI
 
 class ColorGridViewModel: ObservableObject {
+    // MARK: - Published Properties
     @Published var activeGrid: [[RGBColor?]]
     @Published var isComplete = false
     @Published var isActive = false
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
+
+    // MARK: - Instance Properties
     let gridModel: ColorGridModel
     let resetDuration: CGFloat = 0.1
     var gridIsEnabled: Bool { isActive && !isComplete }
-    
+
+    // MARK: - Init
     init() {
         self.gridModel = MockData.colorGrid1
         self.activeGrid = gridModel.solvedGrid
     }
 
+    // MARK: - Public Functions
     func select(index: GridIndex) {
         guard isActive && !isComplete else { return }
         if gridModel.lockedIndexes.contains(index) {
@@ -28,34 +33,13 @@ class ColorGridViewModel: ObservableObject {
                     self.selectedIndex = index
                 } else {
                     swap(selectedIndex, index)
-                    checkForCompletion()
+                    verifyCompletion()
                 }
             }
             self.selectedIndex = nil
         } else {
             selectedIndex = index
         }
-    }
-
-    private func swap(_ a: GridIndex, _ b: GridIndex) {
-        let color1 = activeGrid[b.row][b.column]
-        let color2 = activeGrid[a.row][a.column]
-
-        withAnimation(.linear(duration: 0.2)) {
-            activeGrid[a.row][a.column] = nil
-            activeGrid[b.row][b.column] = nil
-        }
-
-        withAnimation(.linear(duration: 0.5).delay(0.2)) {
-            activeGrid[a.row][a.column] = color1
-            activeGrid[b.row][b.column] = color2
-        }
-
-        moves += 1
-    }
-
-    private func checkForCompletion() {
-        isComplete = activeGrid == gridModel.solvedGrid
     }
 
     func shuffleGrid() {
@@ -89,6 +73,7 @@ class ColorGridViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Private functions
     private func forEachUnlockedCell(do closure: (Int, Int) -> Void) {
         for row in activeGrid.indices {
             for column in activeGrid[row].indices {
@@ -132,5 +117,26 @@ class ColorGridViewModel: ObservableObject {
             lockedColorIndices.append((color, index))
         }
         return lockedColorIndices
+    }
+
+    private func swap(_ a: GridIndex, _ b: GridIndex) {
+        let color1 = activeGrid[b.row][b.column]
+        let color2 = activeGrid[a.row][a.column]
+
+        withAnimation(.linear(duration: 0.2)) {
+            activeGrid[a.row][a.column] = nil
+            activeGrid[b.row][b.column] = nil
+        }
+
+        withAnimation(.linear(duration: 0.5).delay(0.2)) {
+            activeGrid[a.row][a.column] = color1
+            activeGrid[b.row][b.column] = color2
+        }
+
+        moves += 1
+    }
+
+    private func verifyCompletion() {
+        isComplete = activeGrid == gridModel.solvedGrid
     }
 }
