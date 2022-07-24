@@ -16,6 +16,7 @@
 		CC7A77FD288CD19C002C97DD /* ColorGridModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FC288CD19C002C97DD /* ColorGridModel.swift */; };
 		CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */; };
 		CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */; };
+		CC7A7804288CE198002C97DD /* ColorGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ColorGridView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +30,7 @@
 		CC7A77FC288CD19C002C97DD /* ColorGridModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridModel.swift; sourceTree = "<group>"; };
 		CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color + Extensions.swift"; sourceTree = "<group>"; };
 		CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation + Extensions.swift"; sourceTree = "<group>"; };
+		CC7A7803288CE198002C97DD /* ColorGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				CC0420CC28701F3A009A5F19 /* ContentView.swift */,
+				CC7A7803288CE198002C97DD /* ColorGridView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -182,6 +185,7 @@
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
 				CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */,
 				CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */,
+				CC7A7804288CE198002C97DD /* ColorGridView.swift in Sources */,
 				CC7A77FB288CD177002C97DD /* RGBColor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
