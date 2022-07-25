@@ -18,7 +18,6 @@ struct ChromaPreviewSheet: View {
                 previewMenu
                     .opacity(!isSolving ? 1 : 0)
         }
-        .ignoresSafeArea()
         .background(.thinMaterial)
         .background(.background)
         .environment(\.colorScheme, .dark)
