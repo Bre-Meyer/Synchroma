@@ -10,12 +10,19 @@ struct ChromaModel: Hashable, Identifiable, Codable {
 
     var solvedGrid: [[RGBColor]]
     var savedGrid: [[RGBColor?]]
+    var isStarted: Bool
+    var isCompleted: Bool
+    var movesTaken: Int
 
     init(rows: Int, columns: Int, colorStops: GridColorStopModel, lockedIndexes: [GridIndex]) {
         self.rows = rows
         self.columns = columns
         self.colorStops = colorStops
         self.lockedIndexes = lockedIndexes
+
+        isStarted = false
+        isCompleted = false
+        movesTaken = 0
 
         solvedGrid = Self.solveGrid(rows: rows, columns: columns, colorStops: colorStops)
         savedGrid = solvedGrid

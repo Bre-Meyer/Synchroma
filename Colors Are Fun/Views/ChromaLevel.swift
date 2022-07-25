@@ -72,16 +72,45 @@ struct ChromaLevel: View {
     }
 
     private var previewMenu: some View {
-        VStack(spacing: 20) {
+        let primaryButtonText: String = {
+            if viewModel.gridModel.isStarted {
+                if viewModel.gridModel.isCompleted {
+                    return "Play again"
+                } else {
+                    return "Continue"
+                }
+            }
+            return "Play"
+        }()
+        let descriptionText: String = {
+            if viewModel.gridModel.isStarted {
+                if viewModel.gridModel.isCompleted {
+                    return "You've completed this chroma!"
+                } else {
+                    return "You've started this chroma, but you haven't completed it yet."
+                }
+            }
+            return "This is a new chroma!"
+        }()
+        return VStack(spacing: 20) {
+            Text(descriptionText)
+                .multilineTextAlignment(.center)
+            if viewModel.gridModel.isStarted {
+                Text("Moves made: \(viewModel.moves)")
+            }
             Button {
                 withAnimation(.easeInOut(duration: Constants.solvingTransitionDuration)) {
                     viewModel.isSolving.toggle()
                 }
                 DispatchQueue.main.asyncAfter(deadline: .now() + Constants.solvingTransitionDuration) {
-                    self.viewModel.shuffleGrid()
+                    if !self.viewModel.gridModel.isStarted {
+                        self.viewModel.startLevel()
+                    } else {
+                        self.viewModel.continueLevel()
+                    }
                 }
             } label: {
-                buttonLabel("Play")
+                buttonLabel(primaryButtonText)
             }
             Button {
                 dismiss()
