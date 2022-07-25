@@ -1,5 +1,9 @@
 import SwiftUI
 
+protocol ChromaLevelDelegate: AnyObject {
+    func saveChroma(_ model: ChromaModel) -> Void
+}
+
 class ChromaLevelViewModel: ObservableObject {
     enum AlertType: String {
         case options
@@ -17,14 +21,16 @@ class ChromaLevelViewModel: ObservableObject {
     @Published var shouldDismiss = false
 
     // MARK: - Instance Properties
-    let gridModel: ChromaModel
+    private(set) var gridModel: ChromaModel
     let resetDuration: CGFloat = 0.1
     var gridIsEnabled: Bool { isActive && !isComplete }
+    weak var delegate: ChromaLevelDelegate?
 
     // MARK: - Init
-    init(_ model: ChromaModel) {
+    init(_ model: ChromaModel, delegate: ChromaLevelDelegate) {
         self.gridModel = model
         self.activeGrid = model.savedGrid
+        self.delegate = delegate
     }
 
     // MARK: - Public Functions
@@ -34,7 +40,8 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     func saveAndExit() {
-        // save and exit
+        gridModel.savedGrid = activeGrid
+        delegate?.saveChroma(gridModel)
         isPresentingAlert = false
         shouldDismiss = true
     }

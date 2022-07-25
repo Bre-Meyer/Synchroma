@@ -55,7 +55,8 @@ struct ChromaLevelView: View {
 }
 
 struct ColorGridView_Previews: PreviewProvider {
+    static let viewModel = SynchromaAppViewModel()
     static var previews: some View {
-        ChromaLevelView(viewModel: ChromaLevelViewModel(.random()))
+        ChromaLevelView(viewModel: ChromaLevelViewModel(.random(), delegate: viewModel))
     }
 }

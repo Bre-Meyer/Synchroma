@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ChromaThumbnail: View {
     let chromaModel: ChromaModel
-    var grid: [[RGBColor]] {
+    var grid: [[RGBColor?]] {
         chromaModel.savedGrid
     }
 

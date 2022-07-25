@@ -8,9 +8,9 @@ struct ChromaPreviewSheet: View {
     let model: ChromaModel
     @ObservedObject var viewModel: ChromaLevelViewModel
 
-    init(model: ChromaModel) {
+    init(model: ChromaModel, delegate: ChromaLevelDelegate) {
         self.model = model
-        viewModel = ChromaLevelViewModel(model)
+        viewModel = ChromaLevelViewModel(model, delegate: delegate)
     }
 
     var body: some View {
@@ -100,7 +100,8 @@ struct ChromaPreviewSheet: View {
 }
 
 struct ChromaPreviewSheet_Previews: PreviewProvider {
+    static let viewModel = SynchromaAppViewModel()
     static var previews: some View {
-        ChromaPreviewSheet(model: .random())
+        ChromaPreviewSheet(model: .random(), delegate: viewModel)
     }
 }

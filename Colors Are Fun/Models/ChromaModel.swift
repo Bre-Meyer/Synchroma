@@ -9,7 +9,7 @@ struct ChromaModel: Hashable, Identifiable {
     let lockedIndexes: [GridIndex]
 
     var solvedGrid: [[RGBColor]]
-    var savedGrid: [[RGBColor]]
+    var savedGrid: [[RGBColor?]]
 
     init(rows: Int, columns: Int, colorStops: GridColorStopModel, lockedIndexes: [GridIndex]) {
         self.rows = rows
