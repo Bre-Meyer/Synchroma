@@ -8,13 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var savedGridModels = [ColorGridModel]()
-    @State private var nextGridModel: ColorGridModel?
+    @State private var savedChromas = [ChromaModel]()
+    @State private var nextChromaPreview: ChromaModel?
+    private var nextChroma = ChromaModel.random()
 
     private let columns = 5
     private let newChromaImageName = "plus.square.dashed"
-    private var chunkedModels: [[ColorGridModel?]] {
-        var modelsAndNil: [ColorGridModel?] = savedGridModels
+    private var savedChromasCollection: [[ChromaModel?]] {
+        var modelsAndNil: [ChromaModel?] = savedChromas
         modelsAndNil.append(nil)
         return modelsAndNil.chunked(into: columns)
     }
@@ -29,15 +30,14 @@ struct ContentView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                    if savedGridModels.isEmpty {
+                    if savedChromas.isEmpty {
                         noChromasLabel
                     }
                 }
                 .background(.thinMaterial)
             }
-            .sheet(item: $nextGridModel) { model in
+            .sheet(item: $nextChromaPreview) { model in
                 ColorGridView()
-                    .background(.background)
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -66,13 +66,13 @@ struct ContentView: View {
             .padding()
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
             .onTapGesture {
-                nextGridModel = ColorGridModel.random()
+                nextChromaPreview = nextChroma
             }
     }
 
     private func levelSelectorGrid(width: CGFloat) -> some View {
         VStack {
-            ForEach(chunkedModels, id: \.self) { row in
+            ForEach(savedChromasCollection, id: \.self) { row in
                 HStack {
                     ForEach(row, id: \.self) { cell in
                         Group {

@@ -9,7 +9,7 @@ class ColorGridViewModel: ObservableObject {
     @Published var moves = 0
 
     // MARK: - Instance Properties
-    let gridModel: ColorGridModel
+    let gridModel: ChromaModel
     let resetDuration: CGFloat = 0.1
     var gridIsEnabled: Bool { isActive && !isComplete }
 

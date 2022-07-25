@@ -1,6 +1,6 @@
 import Foundation
 
-struct ColorGridModel: Hashable, Identifiable {
+struct ChromaModel: Hashable, Identifiable {
     let id = UUID()
 
     let rows: Int
@@ -36,7 +36,7 @@ struct ColorGridModel: Hashable, Identifiable {
             RGBColor.random()
         }
             .sorted { $0.hue < $1.hue }
-        return ColorGridModel(rows: rows, columns: colums, colorStops: GridColorStopModel(topLeft: colorStops[0], topRight: colorStops[1], bottomLeft: colorStops[3], bottomRight: colorStops[2]), lockedIndexes: [GridIndex(row: 0, column: 0), GridIndex(row: 0, column: colums - 1), GridIndex(row: rows - 1, column: 0), GridIndex(row: rows - 1, column: colums - 1)])
+        return ChromaModel(rows: rows, columns: colums, colorStops: GridColorStopModel(topLeft: colorStops[0], topRight: colorStops[1], bottomLeft: colorStops[3], bottomRight: colorStops[2]), lockedIndexes: [GridIndex(row: 0, column: 0), GridIndex(row: 0, column: colums - 1), GridIndex(row: rows - 1, column: 0), GridIndex(row: rows - 1, column: colums - 1)])
     }
 }
 

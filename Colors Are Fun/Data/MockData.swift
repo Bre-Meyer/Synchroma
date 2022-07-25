@@ -1,5 +1,5 @@
 struct MockData {
-    static let colorGrid1 = ColorGridModel(rows: 5,
+    static let colorGrid1 = ChromaModel(rows: 5,
                                            columns: 5,
                                            colorStops: GridColorStopModel(topLeft: RGBColor(red: 2,
                                                                                             green: 22,
@@ -17,7 +17,7 @@ struct MockData {
                                                            GridIndex(row: 0, column: 4),
                                                            GridIndex(row: 4, column: 0),
                                                            GridIndex(row: 4, column: 4)])
-    static let colorGrid2 = ColorGridModel(rows: 5,
+    static let colorGrid2 = ChromaModel(rows: 5,
                                            columns: 5,
                                            colorStops: GridColorStopModel(topLeft: RGBColor.random(),
                                                                           topRight: RGBColor.random(),
@@ -27,5 +27,5 @@ struct MockData {
                                                            GridIndex(row: 0, column: 4),
                                                            GridIndex(row: 4, column: 0),
                                                            GridIndex(row: 4, column: 4)])
-    static let colorGrid3 = ColorGridModel.random(rows: 5, colums: 5)
+    static let colorGrid3 = ChromaModel.random(rows: 5, colums: 5)
 }
