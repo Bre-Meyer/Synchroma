@@ -21,7 +21,7 @@ struct ChromaLevel: View {
     var body: some View {
         VStack(alignment: .trailing) {
             if viewModel.isInPlayState {
-                optionsButton
+                levelOptionsButton
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
                     .opacity(viewModel.isDoneAnimating ? 1 : 0)
@@ -29,11 +29,11 @@ struct ChromaLevel: View {
             ChromaGrid(viewModel: viewModel)
                 .frame(maxHeight: .infinity, alignment: .top)
             if !viewModel.isInPlayState {
-                previewMenu
+                previewOptionsMenu
                     .padding(.bottom, 40)
             }
         }
-        .alert("",
+        .alert(viewModel.alertType.rawValue.capitalized,
                isPresented: $viewModel.isPresentingAlert,
                presenting: viewModel.alertType,
                actions: viewModel.alertActions,
@@ -48,7 +48,7 @@ struct ChromaLevel: View {
         }
     }
 
-    private var optionsButton: some View {
+    private var levelOptionsButton: some View {
         Button {
             viewModel.optionsButtonTapped()
         } label: {
@@ -61,7 +61,7 @@ struct ChromaLevel: View {
 
     }
 
-    private var previewMenu: some View {
+    private var previewOptionsMenu: some View {
         VStack(spacing: 20) {
             Text(viewModel.descriptionText)
                 .multilineTextAlignment(.center)
