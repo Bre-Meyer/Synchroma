@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0420CA28701F3A009A5F19 /* Colors_Are_FunApp.swift */; };
+		CC0420CB28701F3A009A5F19 /* Synchroma.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0420CA28701F3A009A5F19 /* Synchroma.swift */; };
 		CC0420CD28701F3A009A5F19 /* SynchromaAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0420CC28701F3A009A5F19 /* SynchromaAppView.swift */; };
 		CC0420CF28701F40009A5F19 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC0420CE28701F40009A5F19 /* Assets.xcassets */; };
 		CC0420D228701F40009A5F19 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC0420D128701F40009A5F19 /* Preview Assets.xcassets */; };
@@ -25,8 +25,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		CC0420C728701F3A009A5F19 /* Colors Are Fun.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Colors Are Fun.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC0420CA28701F3A009A5F19 /* Colors_Are_FunApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors_Are_FunApp.swift; sourceTree = "<group>"; };
+		CC0420C728701F3A009A5F19 /* Synchroma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Synchroma.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0420CA28701F3A009A5F19 /* Synchroma.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Synchroma.swift; sourceTree = "<group>"; };
 		CC0420CC28701F3A009A5F19 /* SynchromaAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynchromaAppView.swift; sourceTree = "<group>"; };
 		CC0420CE28701F40009A5F19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CC0420D128701F40009A5F19 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -37,7 +37,7 @@
 		CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation + Extensions.swift"; sourceTree = "<group>"; };
 		CC7A7803288CE198002C97DD /* ChromaGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaGrid.swift; sourceTree = "<group>"; };
 		CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevelViewModel.swift; sourceTree = "<group>"; };
-		CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Colors-Are-Fun-Info.plist"; sourceTree = SOURCE_ROOT; };
+		CC7A7809288CFD09002C97DD /* Synchroma.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Synchroma.plist; sourceTree = SOURCE_ROOT; };
 		CC93928C288E994600A12423 /* Array + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array + Extensions.swift"; sourceTree = "<group>"; };
 		CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaThumbnail.swift; sourceTree = "<group>"; };
 		CC939290288EB40100A12423 /* ChromaLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevel.swift; sourceTree = "<group>"; };
@@ -58,7 +58,7 @@
 		CC0420BE28701F39009A5F19 = {
 			isa = PBXGroup;
 			children = (
-				CC0420C928701F3A009A5F19 /* Colors Are Fun */,
+				CC0420C928701F3A009A5F19 /* Synchroma */,
 				CC0420C828701F3A009A5F19 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -66,25 +66,25 @@
 		CC0420C828701F3A009A5F19 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CC0420C728701F3A009A5F19 /* Colors Are Fun.app */,
+				CC0420C728701F3A009A5F19 /* Synchroma.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		CC0420C928701F3A009A5F19 /* Colors Are Fun */ = {
+		CC0420C928701F3A009A5F19 /* Synchroma */ = {
 			isa = PBXGroup;
 			children = (
-				CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */,
+				CC7A7809288CFD09002C97DD /* Synchroma.plist */,
 				CC7A7806288CE850002C97DD /* ViewModels */,
 				CC7A7805288CE7B9002C97DD /* Data */,
 				CC7A77FE288CD206002C97DD /* Views */,
 				CC7A77F9288CD157002C97DD /* Extensions */,
 				CC7A77F8288CD150002C97DD /* Models */,
-				CC0420CA28701F3A009A5F19 /* Colors_Are_FunApp.swift */,
+				CC0420CA28701F3A009A5F19 /* Synchroma.swift */,
 				CC0420CE28701F40009A5F19 /* Assets.xcassets */,
 				CC0420D028701F40009A5F19 /* Preview Content */,
 			);
-			path = "Colors Are Fun";
+			path = Synchroma;
 			sourceTree = "<group>";
 		};
 		CC0420D028701F40009A5F19 /* Preview Content */ = {
@@ -145,9 +145,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CC0420C628701F3A009A5F19 /* Colors Are Fun */ = {
+		CC0420C628701F3A009A5F19 /* Synchroma */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CC0420D528701F40009A5F19 /* Build configuration list for PBXNativeTarget "Colors Are Fun" */;
+			buildConfigurationList = CC0420D528701F40009A5F19 /* Build configuration list for PBXNativeTarget "Synchroma" */;
 			buildPhases = (
 				CC0420C328701F3A009A5F19 /* Sources */,
 				CC0420C428701F3A009A5F19 /* Frameworks */,
@@ -157,9 +157,9 @@
 			);
 			dependencies = (
 			);
-			name = "Colors Are Fun";
+			name = Synchroma;
 			productName = "Colors Are Fun";
-			productReference = CC0420C728701F3A009A5F19 /* Colors Are Fun.app */;
+			productReference = CC0420C728701F3A009A5F19 /* Synchroma.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -177,7 +177,7 @@
 					};
 				};
 			};
-			buildConfigurationList = CC0420C228701F39009A5F19 /* Build configuration list for PBXProject "Colors Are Fun" */;
+			buildConfigurationList = CC0420C228701F39009A5F19 /* Build configuration list for PBXProject "Synchroma" */;
 			compatibilityVersion = "Xcode 13.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -190,7 +190,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CC0420C628701F3A009A5F19 /* Colors Are Fun */,
+				CC0420C628701F3A009A5F19 /* Synchroma */,
 			);
 		};
 /* End PBXProject section */
@@ -221,7 +221,7 @@
 				CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */,
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
 				CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */,
-				CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */,
+				CC0420CB28701F3A009A5F19 /* Synchroma.swift in Sources */,
 				CC7A7804288CE198002C97DD /* ChromaGrid.swift in Sources */,
 				CC7A77FB288CD177002C97DD /* RGBColor.swift in Sources */,
 				CC7A7808288CE873002C97DD /* ChromaLevelViewModel.swift in Sources */,
@@ -352,11 +352,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Colors Are Fun/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Synchroma/Preview Content\"";
 				DEVELOPMENT_TEAM = 72V8Z29486;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Colors-Are-Fun-Info.plist";
+				INFOPLIST_FILE = Synchroma.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -367,7 +367,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "meyer.bre.Colors-Are-Fun";
+				PRODUCT_BUNDLE_IDENTIFIER = meyer.bre.Synchroma;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -382,11 +382,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Colors Are Fun/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Synchroma/Preview Content\"";
 				DEVELOPMENT_TEAM = 72V8Z29486;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Colors-Are-Fun-Info.plist";
+				INFOPLIST_FILE = Synchroma.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -397,7 +397,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "meyer.bre.Colors-Are-Fun";
+				PRODUCT_BUNDLE_IDENTIFIER = meyer.bre.Synchroma;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -408,7 +408,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CC0420C228701F39009A5F19 /* Build configuration list for PBXProject "Colors Are Fun" */ = {
+		CC0420C228701F39009A5F19 /* Build configuration list for PBXProject "Synchroma" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CC0420D328701F40009A5F19 /* Debug */,
@@ -417,7 +417,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CC0420D528701F40009A5F19 /* Build configuration list for PBXNativeTarget "Colors Are Fun" */ = {
+		CC0420D528701F40009A5F19 /* Build configuration list for PBXNativeTarget "Synchroma" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CC0420D628701F40009A5F19 /* Debug */,
