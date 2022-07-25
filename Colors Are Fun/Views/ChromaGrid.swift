@@ -45,6 +45,7 @@ struct ChromaGrid: View {
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
             if isLocked && !viewModel.isComplete && viewModel.isSolving {
                 dotOverlay
+                    .opacity(viewModel.isSolving ? 1 : 0)
             }
         }
     }

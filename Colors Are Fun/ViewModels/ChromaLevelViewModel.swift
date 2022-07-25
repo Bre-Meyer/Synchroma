@@ -161,5 +161,11 @@ class ChromaLevelViewModel: ObservableObject {
 
     private func verifyCompletion() {
         isComplete = activeGrid == gridModel.solvedGrid
+        if isComplete {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.alertType = .completion
+                self.isPresentingAlert = true
+            }
+        }
     }
 }

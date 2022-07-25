@@ -15,10 +15,11 @@ struct ChromaLevel: View {
 
     var body: some View {
         VStack(alignment: .trailing) {
-            if viewModel.isSolving && viewModel.isActive {
+            if viewModel.isSolving {
                 optionsButton
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
+                    .opacity(viewModel.isActive ? 1 : 0)
             }
             ChromaGrid(viewModel: viewModel)
                 .frame(maxHeight: .infinity, alignment: .top)
@@ -30,12 +31,14 @@ struct ChromaLevel: View {
         .alert("", isPresented: $viewModel.isPresentingAlert, presenting: viewModel.alertType, actions: { alertType in
             switch alertType {
             case .options:
-                Button("Save and Exit") {
+                Button("Save and exit") {
                     viewModel.saveAndExit()
                 }
                 Button("Cancel", role: .cancel) { }
             case .completion:
-                Button("Cancel", role: .cancel) { }
+                Button("Save and exit", role: .cancel) {
+                    viewModel.saveAndExit()
+                }
             }
         }, message: { alertType in
             switch alertType {
