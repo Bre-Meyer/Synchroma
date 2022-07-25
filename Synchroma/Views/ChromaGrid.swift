@@ -47,7 +47,7 @@ struct ChromaGrid: View {
     }
 
     private func getColor(at index: GridIndex) -> some View {
-        Color(rgbColor: viewModel.activeGrid[index.row][index.column])
+        Color(viewModel.activeGrid[index.row][index.column])
     }
 }
 

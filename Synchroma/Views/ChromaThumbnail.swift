@@ -9,7 +9,7 @@ struct ChromaThumbnail: View {
                 HStack(spacing: 0) {
                     ForEach(grid[row].indices, id: \.self) { column in
                         ZStack {
-                            Color(rgbColor: grid[row][column])
+                            Color(grid[row][column])
                         }
                     }
                 }

@@ -1,11 +1,11 @@
 import SwiftUI
 
 extension Color {
-    init(rgbColor: ChromaColor?) {
-        if let rgbColor = rgbColor {
-            self.init(red: rgbColor.red / 255,
-                      green: rgbColor.green / 255,
-                      blue: rgbColor.blue / 255,
+    init(_ chromaColor: ChromaColor?) {
+        if let chroma = chromaColor {
+            self.init(red: chroma.red / 255,
+                      green: chroma.green / 255,
+                      blue: chroma.blue / 255,
                       opacity: 1.0)
         } else {
             self.init(uiColor: .clear)

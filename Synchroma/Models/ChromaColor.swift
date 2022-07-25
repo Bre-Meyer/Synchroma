@@ -24,6 +24,7 @@ struct ChromaColor: Hashable, Codable {
         }
     }
 
+    /// Generates a random `ChromaColor` that is not white or black
     static func random() -> ChromaColor {
         var newRandomValue: Double { Double(Int.random(in: 0 ... 255)) }
         // get values for red, blue, and green
