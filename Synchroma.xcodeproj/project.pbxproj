@@ -11,7 +11,6 @@
 		CC0420CD28701F3A009A5F19 /* SynchromaAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0420CC28701F3A009A5F19 /* SynchromaAppView.swift */; };
 		CC0420CF28701F40009A5F19 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC0420CE28701F40009A5F19 /* Assets.xcassets */; };
 		CC0420D228701F40009A5F19 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC0420D128701F40009A5F19 /* Preview Assets.xcassets */; };
-		CC0420D928711D33009A5F19 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0420D828711D32009A5F19 /* MockData.swift */; };
 		CC7A77FB288CD177002C97DD /* RGBColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FA288CD177002C97DD /* RGBColor.swift */; };
 		CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FC288CD19C002C97DD /* ChromaModel.swift */; };
 		CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */; };
@@ -30,7 +29,6 @@
 		CC0420CC28701F3A009A5F19 /* SynchromaAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynchromaAppView.swift; sourceTree = "<group>"; };
 		CC0420CE28701F40009A5F19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CC0420D128701F40009A5F19 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		CC0420D828711D32009A5F19 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
 		CC7A77FA288CD177002C97DD /* RGBColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RGBColor.swift; sourceTree = "<group>"; };
 		CC7A77FC288CD19C002C97DD /* ChromaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaModel.swift; sourceTree = "<group>"; };
 		CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color + Extensions.swift"; sourceTree = "<group>"; };
@@ -76,7 +74,6 @@
 			children = (
 				CC7A7809288CFD09002C97DD /* Synchroma.plist */,
 				CC7A7806288CE850002C97DD /* ViewModels */,
-				CC7A7805288CE7B9002C97DD /* Data */,
 				CC7A77FE288CD206002C97DD /* Views */,
 				CC7A77F9288CD157002C97DD /* Extensions */,
 				CC7A77F8288CD150002C97DD /* Models */,
@@ -123,14 +120,6 @@
 				CC939290288EB40100A12423 /* ChromaLevel.swift */,
 			);
 			path = Views;
-			sourceTree = "<group>";
-		};
-		CC7A7805288CE7B9002C97DD /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				CC0420D828711D32009A5F19 /* MockData.swift */,
-			);
-			path = Data;
 			sourceTree = "<group>";
 		};
 		CC7A7806288CE850002C97DD /* ViewModels */ = {
@@ -216,7 +205,6 @@
 				CC0420CD28701F3A009A5F19 /* SynchromaAppView.swift in Sources */,
 				CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */,
 				CC939293288F24DB00A12423 /* SynchromaAppViewModel.swift in Sources */,
-				CC0420D928711D33009A5F19 /* MockData.swift in Sources */,
 				CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */,
 				CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */,
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
