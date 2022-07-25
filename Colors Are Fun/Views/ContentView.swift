@@ -11,6 +11,13 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             newGridButton
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        Image("SynchromaLogo")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    }
+                }
         }
         .environment(\.colorScheme, .dark)
     }
@@ -25,6 +32,7 @@ struct ContentView: View {
                 .foregroundColor(.primary)
         }
         .padding(40)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
     }
 }
 
