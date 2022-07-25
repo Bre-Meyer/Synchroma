@@ -48,15 +48,13 @@ struct ChromaModel: Hashable, Identifiable, Codable {
     }
 
     private static func getColorStops(startColor: RGBColor, endColor: RGBColor, stops: Int) -> [RGBColor] {
-        var array = [RGBColor]()
-        for index in 0 ... stops - 1 {
+        (0 ..< stops).map { index in
             let multiplier = (1 / Double(stops - 1)) * Double(index)
             let r = startColor.red + (endColor.red - startColor.red) * multiplier
             let g = startColor.green + (endColor.green - startColor.green) * multiplier
             let b = startColor.blue + (endColor.blue - startColor.blue) * multiplier
-            array.append(RGBColor(red: r, green: g, blue: b))
+            return RGBColor(red: r, green: g, blue: b)
         }
-        return array
     }
 }
 

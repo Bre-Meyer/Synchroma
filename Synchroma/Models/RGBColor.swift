@@ -7,18 +7,15 @@ struct RGBColor: Hashable, Codable {
         let max = max(red, green, blue)
         let min = min(red, green, blue)
         let (redDecimal, greenDecimal, blueDecimal, maxDecimal, minDecimal) = (red / 255, green / 255, blue / 255, max / 255, min / 255)
-        var hue: Double
 
         switch max {
         case red:
-            hue = (greenDecimal - blueDecimal) / (maxDecimal - minDecimal)
+            return (greenDecimal - blueDecimal) / (maxDecimal - minDecimal)
         case green:
-            hue = 2 + (blueDecimal - redDecimal) / (maxDecimal - minDecimal)
+            return (blueDecimal - redDecimal) / (maxDecimal - minDecimal)
         default:
-            hue = 4 + (redDecimal + greenDecimal) / (maxDecimal - minDecimal)
+            return (redDecimal + greenDecimal) / (maxDecimal - minDecimal)
         }
-
-        return hue
     }
 
     static func random() -> RGBColor {
@@ -27,11 +24,13 @@ struct RGBColor: Hashable, Codable {
             getNewValue()
         }
         // ensure that not all values are 0 to avoid generating black
-        while rgb.filter({ $0 == 0 }).count > 2, let index = rgb.firstIndex(of: 0) {
+        while rgb.filter({ $0 == 0 }).count > 2,
+              let index = rgb.firstIndex(of: 0) {
             rgb[index] = getNewValue()
         }
         // ensure that not all values are 255 to avoid generating white
-        while rgb.filter({ $0 == 255 }).count > 2, let index = rgb.firstIndex(of: 255) {
+        while rgb.filter({ $0 == 255 }).count > 2,
+              let index = rgb.firstIndex(of: 255) {
             rgb[index] = getNewValue()
         }
 
