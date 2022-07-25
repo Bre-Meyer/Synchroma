@@ -44,7 +44,7 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .sheet(item: $chromaPreview) { model in
+            .fullScreenCover(item: $chromaPreview) { model in
                 ChromaPreviewSheet(model: model)
             }
             .toolbar {
