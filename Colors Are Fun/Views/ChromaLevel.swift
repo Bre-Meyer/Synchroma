@@ -5,8 +5,8 @@ struct ChromaLevel: View {
         static let solvingTransitionDuration: CGFloat = 1
     }
     @Environment(\.dismiss) var dismiss
-    let model: ChromaModel
     @ObservedObject var viewModel: ChromaLevelViewModel
+    private let model: ChromaModel
 
     init(model: ChromaModel, delegate: ChromaLevelDelegate) {
         self.model = model

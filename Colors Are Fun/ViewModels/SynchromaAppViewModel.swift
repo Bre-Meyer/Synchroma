@@ -27,19 +27,11 @@ class SynchromaAppViewModel: ObservableObject {
     }
 
     func appDidBackground() {
-        guard let savedChromas = try? encoder.encode(savedChromas),
-              let nextChroma = try? encoder.encode(nextChroma)
-        else { return }
-        savedChromaData = savedChromas
-        nextChromaData = nextChroma
+        saveData()
     }
 
     func appDidBecomeActive() {
-        guard let savedChromas = try? decoder.decode([ChromaModel].self, from: savedChromaData),
-              let nextChroma = try? decoder.decode(ChromaModel.self, from: nextChromaData)
-        else { return }
-        self.savedChromas = savedChromas
-        self.nextChroma = nextChroma
+        loadData()
     }
 
     func presentNewChroma() {
@@ -53,6 +45,22 @@ class SynchromaAppViewModel: ObservableObject {
         selectedIndex = savedChromas.firstIndex(of: model)
         chromaPreview = model
     }
+
+    private func saveData() {
+        guard let savedChromas = try? encoder.encode(savedChromas),
+              let nextChroma = try? encoder.encode(nextChroma)
+        else { return }
+        savedChromaData = savedChromas
+        nextChromaData = nextChroma
+    }
+
+    private func loadData() {
+        guard let savedChromas = try? decoder.decode([ChromaModel].self, from: savedChromaData),
+              let nextChroma = try? decoder.decode(ChromaModel.self, from: nextChromaData)
+        else { return }
+        self.savedChromas = savedChromas
+        self.nextChroma = nextChroma
+    }
 }
 
 extension SynchromaAppViewModel: ChromaLevelDelegate {
@@ -65,6 +73,7 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
         } else {
             nextChroma = .random()
         }
+        saveData()
     }
 
     func saveChroma(_ model: ChromaModel) {
@@ -73,5 +82,6 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
         } else {
             savedChromas.insert(model, at: 0)
         }
+        saveData()
     }
 }
