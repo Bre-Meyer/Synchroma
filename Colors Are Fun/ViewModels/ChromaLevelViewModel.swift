@@ -9,6 +9,7 @@ class ChromaLevelViewModel: ObservableObject {
     enum AlertType: String {
         case options
         case completion
+        case delete
     }
     // MARK: - Published Properties
     @Published var activeGrid: [[RGBColor?]]
@@ -39,6 +40,11 @@ class ChromaLevelViewModel: ObservableObject {
     // MARK: - Public Functions
     func openOptions() {
         alertType = .options
+        isPresentingAlert = true
+    }
+
+    func openDeleteDialogue() {
+        alertType = .delete
         isPresentingAlert = true
     }
 

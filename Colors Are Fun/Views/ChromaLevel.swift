@@ -32,7 +32,7 @@ struct ChromaLevel: View {
             switch alertType {
             case .options:
                 Button("Delete chroma", role: .destructive) {
-                    viewModel.deleteChroma()
+                    viewModel.openDeleteDialogue()
                 }
                 Button("Restart") {
                     viewModel.restartLevel()
@@ -48,6 +48,10 @@ struct ChromaLevel: View {
                 Button("Save and exit", role: .cancel) {
                     viewModel.saveAndExit()
                 }
+            case .delete:
+                Button("Delete", role: .destructive) {
+                    viewModel.deleteChroma()
+                }
             }
         }, message: { alertType in
             switch alertType {
@@ -55,6 +59,8 @@ struct ChromaLevel: View {
                 Text("Moves made: \(viewModel.moves)")
             case .completion:
                 Text("Congratualations! You solved the chroma!\nMoves made: \(viewModel.moves)")
+            case .delete:
+                Text("Are you sure you want to delete this chroma?")
             }
         })
         .background(.thinMaterial)
@@ -101,6 +107,7 @@ struct ChromaLevel: View {
             }
             return "This is a new chroma!"
         }()
+
         return VStack(spacing: 20) {
             Text(descriptionText)
                 .multilineTextAlignment(.center)
@@ -114,6 +121,8 @@ struct ChromaLevel: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + Constants.solvingTransitionDuration) {
                     if !self.viewModel.gridModel.isStarted {
                         self.viewModel.startLevel()
+                    } else if self.viewModel.isComplete{
+                        self.viewModel.restartLevel()
                     } else {
                         self.viewModel.continueLevel()
                     }
@@ -125,6 +134,9 @@ struct ChromaLevel: View {
                 dismiss()
             } label: {
                 buttonLabel("Back")
+            }
+            Button("Delete", role: .destructive) {
+                viewModel.openDeleteDialogue()
             }
         }
     }
