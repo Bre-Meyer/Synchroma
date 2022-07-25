@@ -1,4 +1,8 @@
-struct ColorGridModel: Hashable {
+import Foundation
+
+struct ColorGridModel: Hashable, Identifiable {
+    let id = UUID()
+
     let rows: Int
     let columns: Int
     let colorStops: GridColorStopModel
@@ -27,7 +31,7 @@ struct ColorGridModel: Hashable {
         return array
     }
 
-    static func random(rows: Int, colums: Int) -> Self {
+    static func random(rows: Int = 5, colums: Int = 5) -> Self {
         let colorStops = stride(from: 0, to: 4, by: 1).map { _ in
             RGBColor.random()
         }

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var savedGridModels = [ColorGridModel]()
+    @State private var nextGridModel: ColorGridModel?
 
     private let columns = 5
     private let newChromaImageName = "plus.square.dashed"
@@ -34,6 +35,10 @@ struct ContentView: View {
                 }
                 .background(.thinMaterial)
             }
+            .sheet(item: $nextGridModel) { model in
+                ColorGridView()
+                    .background(.background)
+            }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Image("SynchromaLogo")
@@ -42,7 +47,6 @@ struct ContentView: View {
                 }
             }
         }
-        .environment(\.colorScheme, .dark)
     }
 
     private var noChromasLabel: some View {
@@ -55,16 +59,15 @@ struct ContentView: View {
     }
 
     private var newGridButton: some View {
-        NavigationLink {
-            ColorGridView()
-        } label: {
-            Image(systemName: newChromaImageName)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .foregroundColor(.primary)
-        }
-        .padding()
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
+        Image(systemName: newChromaImageName)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .foregroundColor(.primary)
+            .padding()
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
+            .onTapGesture {
+                nextGridModel = ColorGridModel.random()
+            }
     }
 
     private func levelSelectorGrid(width: CGFloat) -> some View {
@@ -92,5 +95,6 @@ struct ContentView: View {
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
+            .environment(\.colorScheme, .dark)
     }
 }
