@@ -1,4 +1,4 @@
-struct ColorGridModel {
+struct ColorGridModel: Hashable {
     let rows: Int
     let columns: Int
     let colorStops: GridColorStopModel
@@ -36,7 +36,7 @@ struct ColorGridModel {
     }
 }
 
-struct GridColorStopModel {
+struct GridColorStopModel: Hashable {
     let topLeft: RGBColor
     let topRight: RGBColor
     let bottomLeft: RGBColor

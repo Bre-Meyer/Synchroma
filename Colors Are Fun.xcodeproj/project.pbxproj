@@ -18,6 +18,7 @@
 		CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */; };
 		CC7A7804288CE198002C97DD /* ColorGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ColorGridView.swift */; };
 		CC7A7808288CE873002C97DD /* ColorGridViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7807288CE873002C97DD /* ColorGridViewModel.swift */; };
+		CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928C288E994600A12423 /* Array + Extensions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +35,7 @@
 		CC7A7803288CE198002C97DD /* ColorGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridView.swift; sourceTree = "<group>"; };
 		CC7A7807288CE873002C97DD /* ColorGridViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorGridViewModel.swift; sourceTree = "<group>"; };
 		CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Colors-Are-Fun-Info.plist"; sourceTree = SOURCE_ROOT; };
+		CC93928C288E994600A12423 /* Array + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array + Extensions.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -101,6 +103,7 @@
 			children = (
 				CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */,
 				CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */,
+				CC93928C288E994600A12423 /* Array + Extensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -203,6 +206,7 @@
 				CC0420CD28701F3A009A5F19 /* ContentView.swift in Sources */,
 				CC7A77FD288CD19C002C97DD /* ColorGridModel.swift in Sources */,
 				CC0420D928711D33009A5F19 /* MockData.swift in Sources */,
+				CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */,
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
 				CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */,
 				CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */,

@@ -8,18 +8,49 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var savedGridModels = [ColorGridModel]()
+
+    private let columns = 5
+    private var chunkedModels: [[ColorGridModel?]] {
+        var modelsAndNil: [ColorGridModel?] = savedGridModels
+        modelsAndNil.append(nil)
+        return modelsAndNil.chunked(into: columns)
+    }
+
     var body: some View {
         NavigationView {
-            newGridButton
-                .toolbar {
-                    ToolbarItem(placement: .principal) {
-                        Image("SynchromaLogo")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
+            GeometryReader { geo in
+                ZStack {
+                    ScrollView {
+                        levelSelectorGrid(width: geo.size.width)
+                            .padding(.horizontal)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if savedGridModels.isEmpty {
+                        noChromasLabel
                     }
                 }
+                .background(.thinMaterial)
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Image("SynchromaLogo")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                }
+            }
         }
         .environment(\.colorScheme, .dark)
+    }
+
+    private var noChromasLabel: some View {
+        (Text("Looks like you haven't completed any chromas yet. Tap ") +
+        Text(Image(systemName: "plus.square.dashed")) +
+        Text(" to get started"))
+        .font(.title)
+        .multilineTextAlignment(.center)
+        .padding()
     }
 
     private var newGridButton: some View {
@@ -31,8 +62,29 @@ struct ContentView: View {
                 .aspectRatio(contentMode: .fit)
                 .foregroundColor(.primary)
         }
-        .padding(40)
+        .padding()
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
+    }
+
+    private func levelSelectorGrid(width: CGFloat) -> some View {
+        VStack {
+            ForEach(chunkedModels, id: \.self) { row in
+                HStack {
+                    ForEach(row, id: \.self) { cell in
+                        Group {
+                            if let cell = cell {
+                                Color.blue
+                            }
+                            else {
+                                newGridButton
+                            }
+                        }
+                        .frame(width: width / CGFloat(columns))
+                        .aspectRatio(contentMode: .fit)
+                    }
+                }
+            }
+        }
     }
 }
 

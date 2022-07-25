@@ -96,12 +96,7 @@ class ColorGridViewModel: ObservableObject {
             shuffledFlatGrid.insert(color, at: index)
         }
         // chunk the flattened grid back into an array of rows
-        return stride(from: shuffledFlatGrid.startIndex,
-                            to: shuffledFlatGrid.endIndex,
-                            by: gridModel.columns)
-        .map {
-            Array(shuffledFlatGrid[$0 ..< min($0 + gridModel.columns, shuffledFlatGrid.count)])
-        }
+        return shuffledFlatGrid.chunked(into: gridModel.columns)
     }
 
     private func popLockedColors(from flatGrid: inout [RGBColor?]) -> [(RGBColor, Int)] {
