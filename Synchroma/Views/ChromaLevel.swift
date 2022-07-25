@@ -11,10 +11,7 @@ struct ChromaLevel: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel: ChromaLevelViewModel
 
-    private let model: ChromaModel
-
     init(model: ChromaModel, delegate: ChromaLevelDelegate) {
-        self.model = model
         viewModel = ChromaLevelViewModel(model, delegate: delegate)
     }
 

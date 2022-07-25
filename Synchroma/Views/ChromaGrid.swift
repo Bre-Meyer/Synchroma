@@ -4,10 +4,6 @@ struct ChromaGrid: View {
     @ObservedObject var viewModel: ChromaLevelViewModel
 
     var body: some View {
-        colorGrid
-    }
-
-    private var colorGrid: some View {
         VStack(spacing: 0) {
             ForEach(viewModel.activeGrid.indices, id: \.self) { row in
                 HStack(spacing: 0) {
