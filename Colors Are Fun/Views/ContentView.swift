@@ -11,13 +11,13 @@ struct ContentView: View {
     private struct Constants {
         static let columns = 3
         static let cellRadius: CGFloat = 20
+        static let newChromaImageName = "plus.square.dashed"
     }
 
     @State private var savedChromas = [ChromaModel]()
     @State private var chromaPreview: ChromaModel?
-    private var nextChroma = ChromaModel.random()
+    @State private var nextChroma = ChromaModel.random()
 
-    private let newChromaImageName = "plus.square.dashed"
     private var savedChromasCollection: [[ChromaModel?]] {
         var modelsAndNil: [ChromaModel?] = savedChromas
         modelsAndNil.insert(nil, at: 0)
@@ -59,7 +59,7 @@ struct ContentView: View {
 
     private var noChromasLabel: some View {
         (Text("Looks like you haven't completed any chromas yet. Tap ") +
-         Text(Image(systemName: newChromaImageName)) +
+         Text(Image(systemName: Constants.newChromaImageName)) +
          Text(" to get started"))
         .font(.title)
         .multilineTextAlignment(.center)
@@ -67,13 +67,16 @@ struct ContentView: View {
     }
 
     private var newGridButton: some View {
-        Image(systemName: newChromaImageName)
+        Image(systemName: Constants.newChromaImageName)
             .resizable()
             .aspectRatio(contentMode: .fit)
             .foregroundColor(.primary)
             .padding()
             .background(.thinMaterial)
             .onTapGesture {
+                if nextChroma == savedChromas.first {
+                    nextChroma = .random()
+                }
                 chromaPreview = nextChroma
             }
     }
