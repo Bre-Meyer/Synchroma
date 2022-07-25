@@ -37,6 +37,7 @@ class SynchromaAppViewModel: ObservableObject {
     func presentNewChroma() {
         if savedChromas.contains(where: { $0.colorStops == nextChroma.colorStops }) {
             nextChroma = .random()
+            saveData()
         }
         chromaPreview = nextChroma
     }

@@ -3,9 +3,14 @@ import SwiftUI
 struct ChromaLevel: View {
     private struct Constants {
         static let solvingTransitionDuration: CGFloat = 1
+        static let optionMenuIcon = "chevron.down.square"
+        static let backButtonText = "Back"
+        static let deleteButtonText = "Delete"
     }
+
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel: ChromaLevelViewModel
+
     private let model: ChromaModel
 
     init(model: ChromaModel, delegate: ChromaLevelDelegate) {
@@ -77,7 +82,7 @@ struct ChromaLevel: View {
         Button {
             viewModel.openOptions()
         } label: {
-            Image(systemName: "chevron.down.square")
+            Image(systemName: Constants.optionMenuIcon)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(maxHeight: 40)
@@ -87,29 +92,8 @@ struct ChromaLevel: View {
     }
 
     private var previewMenu: some View {
-        let primaryButtonText: String = {
-            if viewModel.gridModel.isStarted {
-                if viewModel.gridModel.isCompleted {
-                    return "Play again"
-                } else {
-                    return "Continue"
-                }
-            }
-            return "Play"
-        }()
-        let descriptionText: String = {
-            if viewModel.gridModel.isStarted {
-                if viewModel.gridModel.isCompleted {
-                    return "You've completed this chroma!"
-                } else {
-                    return "You've started this chroma, but you haven't completed it yet."
-                }
-            }
-            return "This is a new chroma!"
-        }()
-
-        return VStack(spacing: 20) {
-            Text(descriptionText)
+        VStack(spacing: 20) {
+            Text(viewModel.descriptionText)
                 .multilineTextAlignment(.center)
             if viewModel.gridModel.isStarted {
                 Text("Moves made: \(viewModel.moves)")
@@ -128,14 +112,14 @@ struct ChromaLevel: View {
                     }
                 }
             } label: {
-                buttonLabel(primaryButtonText)
+                buttonLabel(viewModel.primaryButtonText)
             }
             Button {
                 dismiss()
             } label: {
-                buttonLabel("Back")
+                buttonLabel(Constants.backButtonText)
             }
-            Button("Delete", role: .destructive) {
+            Button(Constants.deleteButtonText, role: .destructive) {
                 viewModel.openDeleteDialogue()
             }
         }
