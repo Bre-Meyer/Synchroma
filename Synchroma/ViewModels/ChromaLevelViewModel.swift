@@ -1,7 +1,7 @@
 import SwiftUI
 
 protocol ChromaLevelDelegate: AnyObject {
-    func saveChroma(_ model: ChromaModel) -> Void
+    func saveChroma(_ model: ChromaModel, completion: @escaping () -> Void) -> Void
     func deleteChroma(_ model: ChromaModel) -> Void
 }
 
@@ -96,6 +96,11 @@ class ChromaLevelViewModel: ObservableObject {
         isPresentingAlert = true
     }
 
+    private func openSaveDialogue() {
+        alertType = .save
+        isPresentingAlert = true
+    }
+
     // MARK: Play state
     private func exit() {
         if self.activeGrid == gridModel.savedGrid { dismissView() }
@@ -116,7 +121,9 @@ class ChromaLevelViewModel: ObservableObject {
         gridModel.savedGrid = activeGrid
         gridModel.isCompleted = isComplete
         gridModel.movesTaken = moves
-        delegate?.saveChroma(gridModel)
+        delegate?.saveChroma(gridModel) { [weak self] in
+            self?.openSaveDialogue()
+        }
     }
 
     private func continueLevel() {
@@ -277,6 +284,24 @@ class ChromaLevelViewModel: ObservableObject {
         case completion
         case delete
         case exit
+        case save
+    }
+
+    func alertMessage(for alertType: AlertType) -> some View {
+        Group {
+            switch alertType {
+            case .options:
+                Text("Moves made: \(self.moves)")
+            case .completion:
+                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
+            case .delete:
+                Text("Are you sure you want to delete this chroma?")
+            case .exit:
+                Text("Are you sure you want to exit without saving your progress?")
+            case .save:
+                Text("Your progress has been saved!")
+            }
+        }
     }
 
     func alertActions(for alertType: AlertType) -> some View {
@@ -288,6 +313,9 @@ class ChromaLevelViewModel: ObservableObject {
                 }
                 Button("Restart") {
                     self.restartLevel()
+                }
+                Button("Save") {
+                    self.saveProgress()
                 }
                 Button("Exit") {
                     self.exit()
@@ -308,21 +336,8 @@ class ChromaLevelViewModel: ObservableObject {
                 Button("Exit", role: .destructive) {
                     self.dismissView()
                 }
-            }
-        }
-    }
-
-    func alertMessage(for alertType: AlertType) -> some View {
-        Group {
-            switch alertType {
-            case .options:
-                Text("Moves made: \(self.moves)")
-            case .completion:
-                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
-            case .delete:
-                Text("Are you sure you want to delete this chroma?")
-            case .exit:
-                Text("Are you sure you want to exit without saving your progress?")
+            case .save:
+                Button("Ok", role: .cancel) { }
             }
         }
     }

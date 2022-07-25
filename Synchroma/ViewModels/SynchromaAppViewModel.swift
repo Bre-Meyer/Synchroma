@@ -65,6 +65,16 @@ class SynchromaAppViewModel: ObservableObject {
 }
 
 extension SynchromaAppViewModel: ChromaLevelDelegate {
+    func saveChroma(_ model: ChromaModel, completion: @escaping () -> Void) {
+        if let selectedIndex = selectedIndex {
+            savedChromas[selectedIndex] = model
+        } else {
+            savedChromas.insert(model, at: 0)
+        }
+        saveData()
+        completion()
+    }
+
     func deleteChroma(_ model: ChromaModel) {
         if let selectedIndex = selectedIndex {
             savedChromas.remove(at: selectedIndex)
@@ -73,15 +83,6 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
             savedChromas.remove(at: index)
         } else {
             nextChroma = .random()
-        }
-        saveData()
-    }
-
-    func saveChroma(_ model: ChromaModel) {
-        if let selectedIndex = selectedIndex {
-            savedChromas[selectedIndex] = model
-        } else {
-            savedChromas.insert(model, at: 0)
         }
         saveData()
     }
