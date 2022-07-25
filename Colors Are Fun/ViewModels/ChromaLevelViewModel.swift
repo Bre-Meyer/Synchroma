@@ -14,9 +14,9 @@ class ChromaLevelViewModel: ObservableObject {
     var gridIsEnabled: Bool { isActive && !isComplete }
 
     // MARK: - Init
-    init() {
-        self.gridModel = .random(rows: 5, colums: 5)
-        self.activeGrid = gridModel.solvedGrid
+    init(_ model: ChromaModel) {
+        self.gridModel = model
+        self.activeGrid = model.savedGrid
     }
 
     // MARK: - Public Functions

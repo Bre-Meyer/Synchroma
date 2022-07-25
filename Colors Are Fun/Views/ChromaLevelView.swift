@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ChromaLevelView: View {
-    @StateObject var viewModel = ChromaLevelViewModel()
+    @ObservedObject var viewModel: ChromaLevelViewModel
 
     var body: some View {
         VStack {
@@ -77,6 +77,6 @@ struct ChromaLevelView: View {
 
 struct ColorGridView_Previews: PreviewProvider {
     static var previews: some View {
-        ChromaLevelView()
+        ChromaLevelView(viewModel: ChromaLevelViewModel(.random()))
     }
 }
