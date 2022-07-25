@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct ChromaThumbnail: View {
-    let chromaModel: ChromaModel
+    let grid: [[RGBColor?]]
 
     var body: some View {
         VStack(spacing: 0) {
-            ForEach(chromaModel.savedGrid.indices, id: \.self) { row in
+            ForEach(grid.indices, id: \.self) { row in
                 HStack(spacing: 0) {
-                    ForEach(chromaModel.savedGrid[row].indices, id: \.self) { column in
+                    ForEach(grid[row].indices, id: \.self) { column in
                         ZStack {
-                            Color(rgbColor: chromaModel.savedGrid[row][column])
+                            Color(rgbColor: grid[row][column])
                         }
                     }
                 }
@@ -21,6 +21,6 @@ struct ChromaThumbnail: View {
 
 struct ChromaThumbnail_Previews: PreviewProvider {
     static var previews: some View {
-        ChromaThumbnail(chromaModel: .random())
+        ChromaThumbnail(grid: ChromaModel.random().savedGrid)
     }
 }

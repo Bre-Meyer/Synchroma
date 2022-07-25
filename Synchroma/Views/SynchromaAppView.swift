@@ -71,7 +71,7 @@ struct SynchromaAppView: View {
                     ForEach(row, id: \.self) { chromaModel in
                         Group {
                             if let model = chromaModel {
-                                ChromaThumbnail(chromaModel: model)
+                                ChromaThumbnail(grid: model.savedGrid)
                                     .onTapGesture {
                                         viewModel.presentChroma(model)
                                     }
