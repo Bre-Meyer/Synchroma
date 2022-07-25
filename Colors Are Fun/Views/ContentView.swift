@@ -9,7 +9,22 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        ColorGridView()
+        NavigationView {
+            newGridButton
+        }
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var newGridButton: some View {
+        NavigationLink {
+            ColorGridView()
+        } label: {
+            Image(systemName: "plus.square.dashed")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .foregroundColor(.primary)
+        }
+        .padding(40)
     }
 }
 

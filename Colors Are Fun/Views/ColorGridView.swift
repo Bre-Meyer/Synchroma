@@ -14,7 +14,7 @@ struct ColorGridView: View {
         }
         .foregroundColor(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black.ignoresSafeArea())
+//        .background(Color.black.ignoresSafeArea())
     }
 
     private var shuffleButton: some View {
