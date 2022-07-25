@@ -50,7 +50,7 @@ struct ChromaLevel: View {
 
     private var optionsButton: some View {
         Button {
-            viewModel.openOptions()
+            viewModel.optionsButtonTapped()
         } label: {
             Image(systemName: Constants.optionMenuIcon)
                 .resizable()
@@ -74,12 +74,12 @@ struct ChromaLevel: View {
                 buttonLabel(viewModel.primaryButtonText)
             }
             Button {
-                dismiss()
+                viewModel.backButtonTapped()
             } label: {
                 buttonLabel(Constants.backButtonText)
             }
             Button(Constants.deleteButtonText, role: .destructive) {
-                viewModel.openDeleteDialogue()
+                viewModel.deleteButtonTapped()
             }
         }
     }

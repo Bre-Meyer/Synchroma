@@ -6,12 +6,6 @@ protocol ChromaLevelDelegate: AnyObject {
 }
 
 class ChromaLevelViewModel: ObservableObject {
-    enum AlertType: String {
-        case options
-        case completion
-        case delete
-        case exit
-    }
     // MARK: - Published Properties
     // States
     @Published var isComplete = false
@@ -58,76 +52,10 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     // MARK: - Public Functions
-    func openOptions() {
-        alertType = .options
-        isPresentingAlert = true
-    }
-
-    func openDeleteDialogue() {
-        alertType = .delete
-        isPresentingAlert = true
-    }
-
-    func openExitDialogue() {
-        alertType = .exit
-        isPresentingAlert = true
-    }
-
-    func exit() {
-        if self.activeGrid == gridModel.savedGrid { dismissView() }
-        else { openExitDialogue() }
-    }
-
-    func deleteChroma() {
-        delegate?.deleteChroma(gridModel)
-        dismissView()
-    }
-
-    func saveAndExit() {
-        saveProgress()
-        dismissView()
-    }
-
-    func saveProgress() {
-        gridModel.savedGrid = activeGrid
-        gridModel.isCompleted = isComplete
-        gridModel.movesTaken = moves
-        delegate?.saveChroma(gridModel)
-    }
-
-    func primaryButtonTapped() {
-        withAnimation(.easeInOut(duration: solvingTransitionDuration)) {
-            isInPlayState.toggle()
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + solvingTransitionDuration) {
-            if !self.gridModel.isStarted {
-                self.startLevel()
-            } else if self.isComplete{
-                self.restartLevel()
-            } else {
-                self.continueLevel()
-            }
-        }
-    }
-
-    func continueLevel() {
-        isDoneAnimating = true
-        gridModel.isStarted = true
-    }
-
-    func startLevel() {
-        shuffleGrid()
-    }
-
-    func restartLevel() {
-        if gridModel.isStarted { resetAndRestart() }
-        else { startLevel() }
-    }
-
-    func dismissView() {
-        isPresentingAlert = false
-        shouldDismiss = true
-    }
+    func backButtonTapped() { exit() }
+    func deleteButtonTapped() { openDeleteDialogue() }
+    func optionsButtonTapped() { openOptionsDialogue() }
+    func primaryButtonTapped() { startPlayState() }
     
     func select(index: GridIndex) {
         guard isDoneAnimating && !isComplete else { return }
@@ -151,55 +79,78 @@ class ChromaLevelViewModel: ObservableObject {
         }
     }
 
-    func alertActions(for alertType: AlertType) -> some View {
-        Group {
-            switch alertType {
-            case .options:
-                Button("Delete chroma", role: .destructive) {
-                    self.openDeleteDialogue()
-                }
-                Button("Restart") {
-                    self.restartLevel()
-                }
-                Button("Save and Exit") {
-                    self.saveAndExit()
-                }
-                Button("Exit") {
-                    self.exit()
-                }
-                Button("Cancel", role: .cancel) { }
-            case .completion:
-                Button("Save and exit") {
-                    self.saveAndExit()
-                }
-            case .delete:
-                Button("Delete", role: .destructive) {
-                    self.deleteChroma()
-                }
-            case .exit:
-                Button("Exit", role: .destructive) {
-                    self.dismissView()
-                }
-            }
-        }
-    }
-
-    func alertMessage(for alertType: AlertType) -> some View {
-        Group {
-            switch alertType {
-            case .options:
-                Text("Moves made: \(self.moves)")
-            case .completion:
-                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
-            case .delete:
-                Text("Are you sure you want to delete this chroma?")
-            case .exit:
-                Text("Are you sure you want to exit without saving your progress?")
-            }
-        }
-    }
-
     // MARK: - Private functions
+    private func openOptionsDialogue() {
+        alertType = .options
+        isPresentingAlert = true
+    }
+
+    private func openDeleteDialogue() {
+        alertType = .delete
+        isPresentingAlert = true
+    }
+
+    private func openExitDialogue() {
+        alertType = .exit
+        isPresentingAlert = true
+    }
+
+    private func exit() {
+        if self.activeGrid == gridModel.savedGrid { dismissView() }
+        else { openExitDialogue() }
+    }
+
+    private func deleteChroma() {
+        delegate?.deleteChroma(gridModel)
+        dismissView()
+    }
+
+    private func saveAndExit() {
+        saveProgress()
+        dismissView()
+    }
+
+    private func saveProgress() {
+        gridModel.savedGrid = activeGrid
+        gridModel.isCompleted = isComplete
+        gridModel.movesTaken = moves
+        delegate?.saveChroma(gridModel)
+    }
+
+    private func continueLevel() {
+        isDoneAnimating = true
+        gridModel.isStarted = true
+    }
+
+    private func startLevel() {
+        shuffleGrid()
+    }
+
+    private func restartLevel() {
+        if gridModel.isStarted { resetAndRestart() }
+        else { startLevel() }
+    }
+
+    private func dismissView() {
+        isPresentingAlert = false
+        shouldDismiss = true
+    }
+
+    private func startPlayState() {
+        withAnimation(.easeInOut(duration: solvingTransitionDuration)) {
+            isInPlayState.toggle()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + solvingTransitionDuration) {
+            if !self.gridModel.isStarted {
+                self.startLevel()
+            } else if self.isComplete{
+                self.restartLevel()
+            } else {
+                self.continueLevel()
+            }
+        }
+    }
+
     private func resetAndRestart() {
         isDoneAnimating = false
         var animationDelay: CGFloat = 0
@@ -312,6 +263,62 @@ class ChromaLevelViewModel: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 self.alertType = .completion
                 self.isPresentingAlert = true
+            }
+        }
+    }
+
+    // MARK: - Alerts
+    enum AlertType: String {
+        case options
+        case completion
+        case delete
+        case exit
+    }
+
+    func alertActions(for alertType: AlertType) -> some View {
+        Group {
+            switch alertType {
+            case .options:
+                Button("Delete chroma", role: .destructive) {
+                    self.openDeleteDialogue()
+                }
+                Button("Restart") {
+                    self.restartLevel()
+                }
+                Button("Exit") {
+                    self.exit()
+                }
+                Button("Save and Exit") {
+                    self.saveAndExit()
+                }
+                Button("Cancel", role: .cancel) { }
+            case .completion:
+                Button("Save and Exit") {
+                    self.saveAndExit()
+                }
+            case .delete:
+                Button("Delete", role: .destructive) {
+                    self.deleteChroma()
+                }
+            case .exit:
+                Button("Exit", role: .destructive) {
+                    self.dismissView()
+                }
+            }
+        }
+    }
+
+    func alertMessage(for alertType: AlertType) -> some View {
+        Group {
+            switch alertType {
+            case .options:
+                Text("Moves made: \(self.moves)")
+            case .completion:
+                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
+            case .delete:
+                Text("Are you sure you want to delete this chroma?")
+            case .exit:
+                Text("Are you sure you want to exit without saving your progress?")
             }
         }
     }
