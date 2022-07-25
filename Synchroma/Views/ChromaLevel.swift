@@ -33,7 +33,9 @@ struct ChromaLevel: View {
                     .padding(.bottom, 40)
             }
         }
-        .alert("", isPresented: $viewModel.isPresentingAlert, presenting: viewModel.alertType, actions: { alertType in
+        .alert("",
+               isPresented: $viewModel.isPresentingAlert,
+               presenting: viewModel.alertType) { alertType in
             switch alertType {
             case .options:
                 Button("Delete chroma", role: .destructive) {
@@ -58,7 +60,7 @@ struct ChromaLevel: View {
                     viewModel.deleteChroma()
                 }
             }
-        }, message: { alertType in
+        } message: { alertType in
             switch alertType {
             case .options:
                 Text("Moves made: \(viewModel.moves)")
@@ -67,7 +69,7 @@ struct ChromaLevel: View {
             case .delete:
                 Text("Are you sure you want to delete this chroma?")
             }
-        })
+        }
         .background(.thinMaterial)
         .background(.background)
         .environment(\.colorScheme, .dark)
