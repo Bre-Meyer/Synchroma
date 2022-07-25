@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var savedGridModels = [ColorGridModel]()
 
     private let columns = 5
+    private let newChromaImageName = "plus.square.dashed"
     private var chunkedModels: [[ColorGridModel?]] {
         var modelsAndNil: [ColorGridModel?] = savedGridModels
         modelsAndNil.append(nil)
@@ -46,7 +47,7 @@ struct ContentView: View {
 
     private var noChromasLabel: some View {
         (Text("Looks like you haven't completed any chromas yet. Tap ") +
-        Text(Image(systemName: "plus.square.dashed")) +
+        Text(Image(systemName: newChromaImageName)) +
         Text(" to get started"))
         .font(.title)
         .multilineTextAlignment(.center)
@@ -57,7 +58,7 @@ struct ContentView: View {
         NavigationLink {
             ColorGridView()
         } label: {
-            Image(systemName: "plus.square.dashed")
+            Image(systemName: newChromaImageName)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .foregroundColor(.primary)
