@@ -5,6 +5,7 @@ class ChromaLevelViewModel: ObservableObject {
     @Published var activeGrid: [[RGBColor?]]
     @Published var isComplete = false
     @Published var isActive = false
+    @Published var isSolving = false
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
 

@@ -85,7 +85,7 @@ struct ContentView: View {
                     ForEach(row, id: \.self) { chromaModel in
                         Group {
                             if let model = chromaModel {
-                                ChromaThumbnail(chromaModel: model, isShowingLockDots: false)
+                                ChromaThumbnail(chromaModel: model)
                                     .onTapGesture {
                                         chromaPreview = model
                                     }

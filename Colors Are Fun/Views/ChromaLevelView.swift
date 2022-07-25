@@ -4,28 +4,7 @@ struct ChromaLevelView: View {
     @ObservedObject var viewModel: ChromaLevelViewModel
 
     var body: some View {
-        VStack {
-            colorGrid
-            shuffleButton
-            Text("Moves made: \(viewModel.moves)")
-            if viewModel.isComplete {
-                Text("Yay you finished it!")
-            }
-        }
-        .foregroundColor(.white)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private var shuffleButton: some View {
-        Button {
-            viewModel.shuffleGrid()
-        } label: {
-            Text("Shuffle")
-                .foregroundColor(.white)
-                .padding()
-                .background(Color.blue)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+        colorGrid
     }
 
     private var colorGrid: some View {
@@ -64,7 +43,7 @@ struct ChromaLevelView: View {
                 .scaleEffect(selectionScale)
                 .rotationEffect(rotationAngle)
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
-            if isLocked && !viewModel.isComplete {
+            if isLocked && !viewModel.isComplete && viewModel.isSolving {
                 dotOverlay
             }
         }

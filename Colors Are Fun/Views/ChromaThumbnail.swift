@@ -2,7 +2,6 @@ import SwiftUI
 
 struct ChromaThumbnail: View {
     let chromaModel: ChromaModel
-    let isShowingLockDots: Bool
     var grid: [[RGBColor]] {
         chromaModel.savedGrid
     }
@@ -14,9 +13,6 @@ struct ChromaThumbnail: View {
                     ForEach(grid[row].indices, id: \.self) { column in
                         ZStack {
                             Color(rgbColor: grid[row][column])
-                            if isShowingLockDots && chromaModel.lockedIndexes.contains(GridIndex(row: row, column: column)) {
-                                dotOverlay
-                            }
                         }
                     }
                 }
@@ -24,17 +20,10 @@ struct ChromaThumbnail: View {
         }
         .aspectRatio(contentMode: .fit)
     }
-
-    private var dotOverlay: some View {
-        Circle()
-            .frame(height: 10)
-            .aspectRatio(contentMode: .fit)
-            .foregroundColor(.black)
-    }
 }
 
 struct ChromaThumbnail_Previews: PreviewProvider {
     static var previews: some View {
-        ChromaThumbnail(chromaModel: .random(), isShowingLockDots: true)
+        ChromaThumbnail(chromaModel: .random())
     }
 }

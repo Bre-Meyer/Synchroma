@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct ChromaPreviewSheet: View {
+    private struct Constants {
+        static let solvingTransitionDuration: CGFloat = 1
+    }
     @Environment(\.dismiss) var dismiss
-    @State var isSolving = false
     let model: ChromaModel
-    let viewModel: ChromaLevelViewModel
+    @ObservedObject var viewModel: ChromaLevelViewModel
 
     init(model: ChromaModel) {
         self.model = model
@@ -12,24 +14,45 @@ struct ChromaPreviewSheet: View {
     }
 
     var body: some View {
-        ZStack {
-                ChromaLevelView(viewModel: viewModel)
-                    .opacity(isSolving ? 1 : 0)
+        VStack(alignment: .trailing) {
+            if viewModel.isSolving {
+                optionsButton
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 40)
+            }
+            ChromaLevelView(viewModel: viewModel)
+                .frame(maxHeight: .infinity, alignment: .top)
+            if !viewModel.isSolving {
                 previewMenu
-                    .opacity(!isSolving ? 1 : 0)
+                    .padding(.bottom, 40)
+            }
         }
         .background(.thinMaterial)
         .background(.background)
         .environment(\.colorScheme, .dark)
     }
 
+    private var optionsButton: some View {
+        Button {
+            // open options menu
+        } label: {
+            Image(systemName: "chevron.down.square")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(maxHeight: 40)
+                .foregroundColor(.primary)
+        }
+
+    }
+
     private var previewMenu: some View {
         VStack(spacing: 20) {
-            ChromaThumbnail(chromaModel: model, isShowingLockDots: false)
-                .frame(maxHeight: .infinity, alignment: .top)
             Button {
-                withAnimation(.easeInOut(duration: 0.7)) {
-                    isSolving.toggle()
+                withAnimation(.easeInOut(duration: Constants.solvingTransitionDuration)) {
+                    viewModel.isSolving.toggle()
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + Constants.solvingTransitionDuration) {
+                    self.viewModel.shuffleGrid()
                 }
             } label: {
                 buttonLabel("Solve chroma")
@@ -39,7 +62,6 @@ struct ChromaPreviewSheet: View {
             } label: {
                 buttonLabel("Back")
             }
-            Spacer()
         }
     }
 
