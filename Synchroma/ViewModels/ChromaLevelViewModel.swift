@@ -80,6 +80,7 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     // MARK: - Private functions
+    // Dialogues
     private func openOptionsDialogue() {
         alertType = .options
         isPresentingAlert = true
@@ -95,6 +96,7 @@ class ChromaLevelViewModel: ObservableObject {
         isPresentingAlert = true
     }
 
+    // MARK: Play state
     private func exit() {
         if self.activeGrid == gridModel.savedGrid { dismissView() }
         else { openExitDialogue() }
@@ -134,6 +136,17 @@ class ChromaLevelViewModel: ObservableObject {
     private func dismissView() {
         isPresentingAlert = false
         shouldDismiss = true
+    }
+
+    // MARK: Level state
+    private func verifyCompletion() {
+        isComplete = activeGrid == gridModel.solvedGrid
+        if isComplete {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.alertType = .completion
+                self.isPresentingAlert = true
+            }
+        }
     }
 
     private func startPlayState() {
@@ -210,6 +223,7 @@ class ChromaLevelViewModel: ObservableObject {
         }
     }
 
+    // MARK: Grid helpers
     private func getShuffledGrid() -> [[RGBColor]] {
         // flatten the active grid
         var flatGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
@@ -255,16 +269,6 @@ class ChromaLevelViewModel: ObservableObject {
         }
 
         moves += 1
-    }
-
-    private func verifyCompletion() {
-        isComplete = activeGrid == gridModel.solvedGrid
-        if isComplete {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                self.alertType = .completion
-                self.isPresentingAlert = true
-            }
-        }
     }
 
     // MARK: - Alerts
