@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ChromaLevelView: View {
+struct ChromaGrid: View {
     @ObservedObject var viewModel: ChromaLevelViewModel
 
     var body: some View {
@@ -57,6 +57,6 @@ struct ChromaLevelView: View {
 struct ColorGridView_Previews: PreviewProvider {
     static let viewModel = SynchromaAppViewModel()
     static var previews: some View {
-        ChromaLevelView(viewModel: ChromaLevelViewModel(.random(), delegate: viewModel))
+        ChromaGrid(viewModel: ChromaLevelViewModel(.random(), delegate: viewModel))
     }
 }

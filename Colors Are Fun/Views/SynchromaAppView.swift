@@ -10,7 +10,7 @@ struct SynchromaAppView: View {
                 if viewModel.savedChromas.isEmpty {
                     VStack(spacing: 40) {
                         newGridButton
-                            .clipShape(RoundedRectangle(cornerRadius: viewModel.constants.cellRadius))
+                            .clipShape(RoundedRectangle(cornerRadius: 40))
                         noChromasLabel
                         Spacer()
                     }
@@ -24,7 +24,7 @@ struct SynchromaAppView: View {
                 }
             }
             .fullScreenCover(item: $viewModel.chromaPreview) { model in
-                ChromaPreviewSheet(model: model, delegate: viewModel)
+                ChromaLevel(model: model, delegate: viewModel)
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {

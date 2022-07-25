@@ -16,11 +16,11 @@
 		CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FC288CD19C002C97DD /* ChromaModel.swift */; };
 		CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */; };
 		CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */; };
-		CC7A7804288CE198002C97DD /* ChromaLevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ChromaLevelView.swift */; };
+		CC7A7804288CE198002C97DD /* ChromaGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ChromaGrid.swift */; };
 		CC7A7808288CE873002C97DD /* ChromaLevelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */; };
 		CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928C288E994600A12423 /* Array + Extensions.swift */; };
 		CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */; };
-		CC939291288EB40100A12423 /* ChromaPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */; };
+		CC939291288EB40100A12423 /* ChromaLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939290288EB40100A12423 /* ChromaLevel.swift */; };
 		CC939293288F24DB00A12423 /* SynchromaAppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939292288F24DB00A12423 /* SynchromaAppViewModel.swift */; };
 /* End PBXBuildFile section */
 
@@ -35,12 +35,12 @@
 		CC7A77FC288CD19C002C97DD /* ChromaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaModel.swift; sourceTree = "<group>"; };
 		CC7A77FF288CD21F002C97DD /* Color + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color + Extensions.swift"; sourceTree = "<group>"; };
 		CC7A7801288CD24B002C97DD /* Animation + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Animation + Extensions.swift"; sourceTree = "<group>"; };
-		CC7A7803288CE198002C97DD /* ChromaLevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevelView.swift; sourceTree = "<group>"; };
+		CC7A7803288CE198002C97DD /* ChromaGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaGrid.swift; sourceTree = "<group>"; };
 		CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevelViewModel.swift; sourceTree = "<group>"; };
 		CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Colors-Are-Fun-Info.plist"; sourceTree = SOURCE_ROOT; };
 		CC93928C288E994600A12423 /* Array + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array + Extensions.swift"; sourceTree = "<group>"; };
 		CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaThumbnail.swift; sourceTree = "<group>"; };
-		CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaPreviewSheet.swift; sourceTree = "<group>"; };
+		CC939290288EB40100A12423 /* ChromaLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevel.swift; sourceTree = "<group>"; };
 		CC939292288F24DB00A12423 /* SynchromaAppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynchromaAppViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -118,9 +118,9 @@
 			isa = PBXGroup;
 			children = (
 				CC0420CC28701F3A009A5F19 /* SynchromaAppView.swift */,
-				CC7A7803288CE198002C97DD /* ChromaLevelView.swift */,
+				CC7A7803288CE198002C97DD /* ChromaGrid.swift */,
 				CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */,
-				CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */,
+				CC939290288EB40100A12423 /* ChromaLevel.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -212,7 +212,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC939291288EB40100A12423 /* ChromaPreviewSheet.swift in Sources */,
+				CC939291288EB40100A12423 /* ChromaLevel.swift in Sources */,
 				CC0420CD28701F3A009A5F19 /* SynchromaAppView.swift in Sources */,
 				CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */,
 				CC939293288F24DB00A12423 /* SynchromaAppViewModel.swift in Sources */,
@@ -222,7 +222,7 @@
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
 				CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */,
 				CC0420CB28701F3A009A5F19 /* Colors_Are_FunApp.swift in Sources */,
-				CC7A7804288CE198002C97DD /* ChromaLevelView.swift in Sources */,
+				CC7A7804288CE198002C97DD /* ChromaGrid.swift in Sources */,
 				CC7A77FB288CD177002C97DD /* RGBColor.swift in Sources */,
 				CC7A7808288CE873002C97DD /* ChromaLevelViewModel.swift in Sources */,
 			);

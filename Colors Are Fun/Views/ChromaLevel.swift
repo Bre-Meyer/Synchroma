@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ChromaPreviewSheet: View {
+struct ChromaLevel: View {
     private struct Constants {
         static let solvingTransitionDuration: CGFloat = 1
     }
@@ -20,7 +20,7 @@ struct ChromaPreviewSheet: View {
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
             }
-            ChromaLevelView(viewModel: viewModel)
+            ChromaGrid(viewModel: viewModel)
                 .frame(maxHeight: .infinity, alignment: .top)
             if !viewModel.isSolving {
                 previewMenu
@@ -102,6 +102,6 @@ struct ChromaPreviewSheet: View {
 struct ChromaPreviewSheet_Previews: PreviewProvider {
     static let viewModel = SynchromaAppViewModel()
     static var previews: some View {
-        ChromaPreviewSheet(model: .random(), delegate: viewModel)
+        ChromaLevel(model: .random(), delegate: viewModel)
     }
 }
