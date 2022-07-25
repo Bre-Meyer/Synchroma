@@ -50,7 +50,7 @@ struct ChromaLevel: View {
                 }
                 Button("Cancel", role: .cancel) { }
             case .completion:
-                Button("Save and exit", role: .cancel) {
+                Button("Save and exit") {
                     viewModel.saveAndExit()
                 }
             case .delete:
