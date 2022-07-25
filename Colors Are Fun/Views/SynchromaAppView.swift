@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SynchromaAppView: View {
+    @Environment(\.scenePhase) var scenePhase
     @StateObject private var viewModel = SynchromaAppViewModel()
 
     var body: some View {
@@ -31,6 +32,12 @@ struct SynchromaAppView: View {
                     Image("SynchromaLogo")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
+                }
+            }
+            .onChange(of: scenePhase) { newValue in
+                switch newValue {
+                case .active: viewModel.appDidBecomeActive()
+                default: viewModel.appDidBackground()
                 }
             }
         }

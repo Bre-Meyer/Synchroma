@@ -8,15 +8,38 @@ class SynchromaAppViewModel: ObservableObject {
     }
     let constants = Constants()
 
+    @AppStorage("savedChromaData") var savedChromaData = Data()
+    @AppStorage("nextChromaData") var nextChromaData = Data()
+
     @Published var savedChromas = [ChromaModel]()
-    @Published var chromaPreview: ChromaModel?
     @Published var nextChroma = ChromaModel.random()
+
+    @Published var chromaPreview: ChromaModel?
     @Published var selectedIndex: Int?
+
+    private let encoder = JSONEncoder()
+    private let decoder = JSONDecoder()
 
     var savedChromasCollection: [[ChromaModel?]] {
         var modelsAndNil: [ChromaModel?] = savedChromas
         modelsAndNil.insert(nil, at: 0)
         return modelsAndNil.chunked(into: constants.columns)
+    }
+
+    func appDidBackground() {
+        guard let savedChromas = try? encoder.encode(savedChromas),
+              let nextChroma = try? encoder.encode(nextChroma)
+        else { return }
+        savedChromaData = savedChromas
+        nextChromaData = nextChroma
+    }
+
+    func appDidBecomeActive() {
+        guard let savedChromas = try? decoder.decode([ChromaModel].self, from: savedChromaData),
+              let nextChroma = try? decoder.decode(ChromaModel.self, from: nextChromaData)
+        else { return }
+        self.savedChromas = savedChromas
+        self.nextChroma = nextChroma
     }
 
     func presentNewChroma() {

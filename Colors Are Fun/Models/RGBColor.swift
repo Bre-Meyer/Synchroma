@@ -1,4 +1,4 @@
-struct RGBColor: Hashable {
+struct RGBColor: Hashable, Codable {
     let red: Double
     let green: Double
     let blue: Double
@@ -18,10 +18,6 @@ struct RGBColor: Hashable {
             hue = 4 + (redDecimal + greenDecimal) / (maxDecimal - minDecimal)
         }
 
-        // maybe do this if it doesn't work out
-//        if hue < 0 {
-//            hue += 6
-//        }
         return hue
     }
 

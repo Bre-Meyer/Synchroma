@@ -1,7 +1,7 @@
 import Foundation
 
-struct ChromaModel: Hashable, Identifiable {
-    let id = UUID()
+struct ChromaModel: Hashable, Identifiable, Codable {
+    var id = UUID()
 
     let rows: Int
     let columns: Int
@@ -53,14 +53,14 @@ struct ChromaModel: Hashable, Identifiable {
     }
 }
 
-struct GridColorStopModel: Hashable {
+struct GridColorStopModel: Hashable, Codable {
     let topLeft: RGBColor
     let topRight: RGBColor
     let bottomLeft: RGBColor
     let bottomRight: RGBColor
 }
 
-struct GridIndex: Hashable {
+struct GridIndex: Hashable, Codable {
     let row: Int
     let column: Int
 }
