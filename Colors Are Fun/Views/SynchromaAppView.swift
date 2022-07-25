@@ -1,49 +1,6 @@
 import SwiftUI
 
-class SynchromaAppViewModel: ObservableObject {
-    struct Constants {
-        let columns = 3
-        let cellRadius: CGFloat = 20
-        let newChromaImageName = "plus.square.dashed"
-    }
-    let constants = Constants()
-
-    @Published var savedChromas = [ChromaModel]()
-    @Published var chromaPreview: ChromaModel?
-    @Published var nextChroma = ChromaModel.random()
-    @Published var selectedIndex: Int?
-
-    var savedChromasCollection: [[ChromaModel?]] {
-        var modelsAndNil: [ChromaModel?] = savedChromas
-        modelsAndNil.insert(nil, at: 0)
-        return modelsAndNil.chunked(into: constants.columns)
-    }
-
-    func presentNewChroma() {
-        if nextChroma.colorStops == savedChromas.first?.colorStops {
-            nextChroma = .random()
-        }
-        chromaPreview = nextChroma
-    }
-
-    func presentChroma(_ model: ChromaModel) {
-        selectedIndex = savedChromas.firstIndex(of: model)
-        chromaPreview = model
-    }
-}
-
-extension SynchromaAppViewModel: ChromaLevelDelegate {
-    func saveChroma(_ model: ChromaModel) {
-        if let selectedIndex = selectedIndex {
-            savedChromas[selectedIndex] = model
-        } else {
-            savedChromas.insert(model, at: 0)
-        }
-    }
-}
-
-struct ContentView: View {
-
+struct SynchromaAppView: View {
     @StateObject private var viewModel = SynchromaAppViewModel()
 
     var body: some View {
@@ -51,16 +8,16 @@ struct ContentView: View {
             ZStack {
                 Color.clear.ignoresSafeArea().background(.thinMaterial)
                 if viewModel.savedChromas.isEmpty {
-                    VStack {
+                    VStack(spacing: 40) {
                         newGridButton
                             .clipShape(RoundedRectangle(cornerRadius: viewModel.constants.cellRadius))
-                            .padding(.horizontal, 40)
                         noChromasLabel
                         Spacer()
                     }
+                    .padding(.horizontal, 40)
                 } else {
                     ScrollView {
-                        levelSelectorGrid()
+                        levelSelectorGrid
                             .padding(.horizontal)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -80,9 +37,9 @@ struct ContentView: View {
     }
 
     private var noChromasLabel: some View {
-        (Text("Looks like you haven't completed any chromas yet. Tap ") +
+        (Text("Looks like you haven't started any chromas yet. Tap ") +
          Text(Image(systemName: viewModel.constants.newChromaImageName)) +
-         Text(" to get started"))
+         Text(" to get started."))
         .font(.title)
         .multilineTextAlignment(.center)
         .padding()
@@ -100,7 +57,7 @@ struct ContentView: View {
             }
     }
 
-    private func levelSelectorGrid() -> some View {
+    private var levelSelectorGrid: some View {
         VStack(alignment: .leading) {
             ForEach(viewModel.savedChromasCollection, id: \.self) { row in
                 HStack {
@@ -127,7 +84,7 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView()
+        SynchromaAppView()
             .environment(\.colorScheme, .dark)
     }
 }

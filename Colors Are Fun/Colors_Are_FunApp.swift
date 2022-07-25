@@ -11,7 +11,7 @@ import SwiftUI
 struct Colors_Are_FunApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SynchromaAppView()
                 .environment(\.colorScheme, .dark)
         }
     }
