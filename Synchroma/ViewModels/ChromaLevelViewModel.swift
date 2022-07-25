@@ -24,6 +24,7 @@ class ChromaLevelViewModel: ObservableObject {
 
     // MARK: - Instance Properties
     let resetDuration: CGFloat = 0.1
+    let solvingTransitionDuration: CGFloat = 1
 
     private(set) var gridModel: ChromaModel
     weak var delegate: ChromaLevelDelegate?
@@ -88,6 +89,21 @@ class ChromaLevelViewModel: ObservableObject {
         delegate?.saveChroma(gridModel)
         isPresentingAlert = false
         shouldDismiss = true
+    }
+
+    func primaryButtonTapped() {
+        withAnimation(.easeInOut(duration: solvingTransitionDuration)) {
+            isSolving.toggle()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + solvingTransitionDuration) {
+            if !self.gridModel.isStarted {
+                self.startLevel()
+            } else if self.isComplete{
+                self.restartLevel()
+            } else {
+                self.continueLevel()
+            }
+        }
     }
 
     func continueLevel() {

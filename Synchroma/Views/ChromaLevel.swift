@@ -69,18 +69,7 @@ struct ChromaLevel: View {
                 Text("Moves made: \(viewModel.moves)")
             }
             Button {
-                withAnimation(.easeInOut(duration: Constants.solvingTransitionDuration)) {
-                    viewModel.isSolving.toggle()
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + Constants.solvingTransitionDuration) {
-                    if !self.viewModel.gridModel.isStarted {
-                        self.viewModel.startLevel()
-                    } else if self.viewModel.isComplete{
-                        self.viewModel.restartLevel()
-                    } else {
-                        self.viewModel.continueLevel()
-                    }
-                }
+                viewModel.primaryButtonTapped()
             } label: {
                 buttonLabel(viewModel.primaryButtonText)
             }
