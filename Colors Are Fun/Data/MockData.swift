@@ -27,4 +27,5 @@ struct MockData {
                                                            GridIndex(row: 0, column: 4),
                                                            GridIndex(row: 4, column: 0),
                                                            GridIndex(row: 4, column: 4)])
+    static let colorGrid3 = ColorGridModel.random(rows: 5, colums: 5)
 }
