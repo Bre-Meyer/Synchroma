@@ -27,17 +27,23 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             ZStack {
-                ScrollView {
-                    levelSelectorGrid()
-                        .padding(.horizontal)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
+                Color.clear.ignoresSafeArea().background(.thinMaterial)
                 if savedChromas.isEmpty {
-                    noChromasLabel
+                    VStack {
+                        newGridButton
+                            .clipShape(RoundedRectangle(cornerRadius: Constants.cellRadius))
+                            .padding(.horizontal, 40)
+                        noChromasLabel
+                        Spacer()
+                    }
+                } else {
+                    ScrollView {
+                        levelSelectorGrid()
+                            .padding(.horizontal)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .background(.thinMaterial)
             .sheet(item: $chromaPreview) { model in
                 ChromaPreviewSheet(model: model)
             }
@@ -46,11 +52,6 @@ struct ContentView: View {
                     Image("SynchromaLogo")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                }
-            }
-            .onAppear {
-                for _ in 0 ..< 100 {
-                    savedChromas.append(.random())
                 }
             }
         }
