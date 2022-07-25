@@ -1,7 +1,7 @@
 import SwiftUI
 
-struct ColorGridView: View {
-    @StateObject var viewModel = ColorGridViewModel()
+struct ChromaLevelView: View {
+    @StateObject var viewModel = ChromaLevelViewModel()
 
     var body: some View {
         VStack {
@@ -77,6 +77,6 @@ struct ColorGridView: View {
 
 struct ColorGridView_Previews: PreviewProvider {
     static var previews: some View {
-        ColorGridView()
+        ChromaLevelView()
     }
 }

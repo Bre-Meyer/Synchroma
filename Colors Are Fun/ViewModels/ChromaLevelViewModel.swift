@@ -1,6 +1,6 @@
 import SwiftUI
 
-class ColorGridViewModel: ObservableObject {
+class ChromaLevelViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published var activeGrid: [[RGBColor?]]
     @Published var isComplete = false

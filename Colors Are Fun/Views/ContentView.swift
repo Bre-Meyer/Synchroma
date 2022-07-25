@@ -37,7 +37,7 @@ struct ContentView: View {
                 .background(.thinMaterial)
             }
             .sheet(item: $nextChromaPreview) { model in
-                ColorGridView()
+                ChromaLevelView()
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
