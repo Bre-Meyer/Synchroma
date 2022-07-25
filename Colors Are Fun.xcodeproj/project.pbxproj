@@ -20,6 +20,7 @@
 		CC7A7808288CE873002C97DD /* ChromaLevelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */; };
 		CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928C288E994600A12423 /* Array + Extensions.swift */; };
 		CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */; };
+		CC939291288EB40100A12423 /* ChromaPreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +39,7 @@
 		CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Colors-Are-Fun-Info.plist"; sourceTree = SOURCE_ROOT; };
 		CC93928C288E994600A12423 /* Array + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array + Extensions.swift"; sourceTree = "<group>"; };
 		CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaThumbnail.swift; sourceTree = "<group>"; };
+		CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaPreviewSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +118,7 @@
 				CC0420CC28701F3A009A5F19 /* ContentView.swift */,
 				CC7A7803288CE198002C97DD /* ChromaLevelView.swift */,
 				CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */,
+				CC939290288EB40100A12423 /* ChromaPreviewSheet.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -206,6 +209,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC939291288EB40100A12423 /* ChromaPreviewSheet.swift in Sources */,
 				CC0420CD28701F3A009A5F19 /* ContentView.swift in Sources */,
 				CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */,
 				CC0420D928711D33009A5F19 /* MockData.swift in Sources */,

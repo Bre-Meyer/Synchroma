@@ -8,16 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    private struct Constants {
+        static let columns = 5
+        static let cellRadius: CGFloat = 20
+    }
+
     @State private var savedChromas = [ChromaModel]()
-    @State private var nextChromaPreview: ChromaModel?
+    @State private var chromaPreview: ChromaModel?
     private var nextChroma = ChromaModel.random()
 
-    private let columns = 5
     private let newChromaImageName = "plus.square.dashed"
     private var savedChromasCollection: [[ChromaModel?]] {
         var modelsAndNil: [ChromaModel?] = savedChromas
         modelsAndNil.append(nil)
-        return modelsAndNil.chunked(into: columns)
+        return modelsAndNil.chunked(into: Constants.columns)
     }
 
     var body: some View {
@@ -36,14 +40,19 @@ struct ContentView: View {
                 }
                 .background(.thinMaterial)
             }
-            .sheet(item: $nextChromaPreview) { model in
-                ChromaLevelView()
+            .sheet(item: $chromaPreview) { model in
+                ChromaPreviewSheet(model: model)
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Image("SynchromaLogo")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
+                }
+            }
+            .onAppear {
+                for _ in 0 ..< 100 {
+                    savedChromas.append(.random())
                 }
             }
         }
@@ -64,9 +73,9 @@ struct ContentView: View {
             .aspectRatio(contentMode: .fit)
             .foregroundColor(.primary)
             .padding()
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20))
+            .background(.thinMaterial)
             .onTapGesture {
-                nextChromaPreview = nextChroma
+                chromaPreview = nextChroma
             }
     }
 
@@ -74,17 +83,21 @@ struct ContentView: View {
         VStack {
             ForEach(savedChromasCollection, id: \.self) { row in
                 HStack {
-                    ForEach(row, id: \.self) { cell in
+                    ForEach(row, id: \.self) { chromaModel in
                         Group {
-                            if let cell = cell {
-                                Color.blue
+                            if let model = chromaModel {
+                                ChromaThumbnail(chromaModel: model, isShowingLockDots: false)
+                                    .onTapGesture {
+                                        chromaPreview = model
+                                    }
                             }
                             else {
                                 newGridButton
                             }
                         }
-                        .frame(width: width / CGFloat(columns))
+                        .frame(width: width / CGFloat(Constants.columns))
                         .aspectRatio(contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: Constants.cellRadius))
                     }
                 }
             }
