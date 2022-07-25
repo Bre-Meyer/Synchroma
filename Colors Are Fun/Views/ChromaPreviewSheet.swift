@@ -15,7 +15,7 @@ struct ChromaPreviewSheet: View {
 
     var body: some View {
         VStack(alignment: .trailing) {
-            if viewModel.isSolving {
+            if viewModel.isSolving && viewModel.isActive {
                 optionsButton
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
@@ -27,14 +27,37 @@ struct ChromaPreviewSheet: View {
                     .padding(.bottom, 40)
             }
         }
+        .alert("", isPresented: $viewModel.isPresentingAlert, presenting: viewModel.alertType, actions: { alertType in
+            switch alertType {
+            case .options:
+                Button("Save and Exit") {
+                    viewModel.saveAndExit()
+                }
+                Button("Cancel", role: .cancel) { }
+            case .completion:
+                Button("Cancel", role: .cancel) { }
+            }
+        }, message: { alertType in
+            switch alertType {
+            case .options:
+                Text("Moves made: \(viewModel.moves)")
+            case .completion:
+                Text("Congratualations! You solved the chroma!")
+            }
+        })
         .background(.thinMaterial)
         .background(.background)
         .environment(\.colorScheme, .dark)
+        .onChange(of: viewModel.shouldDismiss) { shouldDismiss in
+            if shouldDismiss {
+                dismiss()
+            }
+        }
     }
 
     private var optionsButton: some View {
         Button {
-            // open options menu
+            viewModel.openOptions()
         } label: {
             Image(systemName: "chevron.down.square")
                 .resizable()
@@ -55,7 +78,7 @@ struct ChromaPreviewSheet: View {
                     self.viewModel.shuffleGrid()
                 }
             } label: {
-                buttonLabel("Solve chroma")
+                buttonLabel("Play")
             }
             Button {
                 dismiss()

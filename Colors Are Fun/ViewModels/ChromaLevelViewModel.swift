@@ -1,13 +1,20 @@
 import SwiftUI
 
 class ChromaLevelViewModel: ObservableObject {
+    enum AlertType: String {
+        case options
+        case completion
+    }
     // MARK: - Published Properties
     @Published var activeGrid: [[RGBColor?]]
     @Published var isComplete = false
     @Published var isActive = false
     @Published var isSolving = false
+    @Published var isPresentingAlert = false
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
+    @Published var alertType: AlertType = .options
+    @Published var shouldDismiss = false
 
     // MARK: - Instance Properties
     let gridModel: ChromaModel
@@ -21,6 +28,17 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     // MARK: - Public Functions
+    func openOptions() {
+        alertType = .options
+        isPresentingAlert = true
+    }
+
+    func saveAndExit() {
+        // save and exit
+        isPresentingAlert = false
+        shouldDismiss = true
+    }
+    
     func select(index: GridIndex) {
         guard isActive && !isComplete else { return }
         if gridModel.lockedIndexes.contains(index) {
@@ -69,8 +87,10 @@ class ChromaLevelViewModel: ObservableObject {
         // reenable grid and rest moves and completion after animation
         isComplete = false
         DispatchQueue.main.asyncAfter(deadline: .now() + animationDelay) { [weak self] in
-            self?.moves = 0
-            self?.isActive = true
+            withAnimation(.easeInOut(duration: 1)) {
+                self?.moves = 0
+                self?.isActive = true
+            }
         }
     }
 
