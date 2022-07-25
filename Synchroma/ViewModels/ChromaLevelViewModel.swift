@@ -15,7 +15,7 @@ class ChromaLevelViewModel: ObservableObject {
     @Published var shouldDismiss = false
 
     // Level variables
-    @Published var activeGrid: [[RGBColor?]]
+    @Published var activeGrid: [[ChromaColor?]]
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
     @Published var alertType: AlertType = .options
@@ -231,13 +231,13 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     // MARK: Grid helpers
-    private func getShuffledGrid() -> [[RGBColor]] {
+    private func getShuffledGrid() -> [[ChromaColor]] {
         // flatten the active grid
-        var flatGrid: [RGBColor?] = activeGrid.flatMap{ $0 }
+        var flatGrid: [ChromaColor?] = activeGrid.flatMap{ $0 }
         // grab colors from locked indices, set to nil
         let lockedColorIndices = popLockedColors(from: &flatGrid)
         // remove nil colors and shuffle
-        var shuffledFlatGrid: [RGBColor] = flatGrid.compactMap{ $0 }.shuffled()
+        var shuffledFlatGrid: [ChromaColor] = flatGrid.compactMap{ $0 }.shuffled()
         // reinsert locked colors at their indices
         for (color, index) in lockedColorIndices {
             shuffledFlatGrid.insert(color, at: index)
@@ -246,8 +246,8 @@ class ChromaLevelViewModel: ObservableObject {
         return shuffledFlatGrid.chunked(into: gridModel.columns)
     }
 
-    private func popLockedColors(from flatGrid: inout [RGBColor?]) -> [(RGBColor, Int)] {
-        var lockedColorIndices = [(RGBColor, Int)]()
+    private func popLockedColors(from flatGrid: inout [ChromaColor?]) -> [(ChromaColor, Int)] {
+        var lockedColorIndices = [(ChromaColor, Int)]()
         for index in gridModel.lockedIndexes
             .map({
                 $0.row * gridModel.columns + $0.column

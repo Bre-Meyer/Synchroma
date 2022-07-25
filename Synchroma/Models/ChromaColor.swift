@@ -1,4 +1,4 @@
-struct RGBColor: Hashable, Codable {
+struct ChromaColor: Hashable, Codable {
     let red: Double
     let green: Double
     let blue: Double
@@ -24,12 +24,10 @@ struct RGBColor: Hashable, Codable {
         }
     }
 
-    static func random() -> RGBColor {
+    static func random() -> ChromaColor {
         var newRandomValue: Double { Double(Int.random(in: 0 ... 255)) }
         // get values for red, blue, and green
-        var rgb = stride(from: 0, to: 3, by: 1).map { _ in
-            newRandomValue
-        }
+        var rgb = (0 ..< 3).map { _ in newRandomValue }
         // ensure that not all values are 0 to avoid generating black
         while rgb.filter({ $0 == 0 }).count > 2,
               let index = rgb.firstIndex(of: 0) {
@@ -41,6 +39,6 @@ struct RGBColor: Hashable, Codable {
             rgb[index] = newRandomValue
         }
 
-        return RGBColor(red: rgb[0], green: rgb[1], blue: rgb[2])
+        return ChromaColor(red: rgb[0], green: rgb[1], blue: rgb[2])
     }
 }

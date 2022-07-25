@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ChromaThumbnail: View {
-    let grid: [[RGBColor?]]
+    let grid: [[ChromaColor?]]
 
     var body: some View {
         VStack(spacing: 0) {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension Color {
-    init(rgbColor: RGBColor?) {
+    init(rgbColor: ChromaColor?) {
         if let rgbColor = rgbColor {
             self.init(red: rgbColor.red / 255,
                       green: rgbColor.green / 255,
