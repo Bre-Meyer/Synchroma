@@ -41,6 +41,15 @@ class ChromaLevelViewModel: ObservableObject {
         isPresentingAlert = true
     }
 
+    func deleteChroma() {
+        // do deletion here
+    }
+
+    func exitWithoutSaving() {
+        isPresentingAlert = false
+        shouldDismiss = true
+    }
+
     func saveAndExit() {
         gridModel.savedGrid = activeGrid
         gridModel.isCompleted = isComplete
@@ -57,6 +66,14 @@ class ChromaLevelViewModel: ObservableObject {
 
     func startLevel() {
         shuffleGrid()
+    }
+
+    func restartLevel() {
+        if gridModel.isStarted {
+            resetAndRestart()
+        } else {
+            startLevel()
+        }
     }
     
     func select(index: GridIndex) {
@@ -78,6 +95,21 @@ class ChromaLevelViewModel: ObservableObject {
             self.selectedIndex = nil
         } else {
             selectedIndex = index
+        }
+    }
+
+    private func resetAndRestart() {
+        isActive = false
+        var animationDelay: CGFloat = 0
+        let animationDuration: CGFloat = 0.5
+        let pauseAmount: CGFloat = 0.1
+
+        withAnimation(.easeInOut(duration: animationDuration).delay(animationDelay)) {
+            activeGrid = gridModel.solvedGrid
+        }
+        animationDelay += pauseAmount
+        DispatchQueue.main.asyncAfter(deadline: .now() + animationDuration) {
+            self.shuffleGrid()
         }
     }
 

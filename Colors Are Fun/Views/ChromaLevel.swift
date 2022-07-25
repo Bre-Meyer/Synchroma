@@ -31,8 +31,17 @@ struct ChromaLevel: View {
         .alert("", isPresented: $viewModel.isPresentingAlert, presenting: viewModel.alertType, actions: { alertType in
             switch alertType {
             case .options:
+                Button("Delete chroma", role: .destructive) {
+                    viewModel.deleteChroma()
+                }
+                Button("Restart") {
+                    viewModel.restartLevel()
+                }
                 Button("Save and exit") {
                     viewModel.saveAndExit()
+                }
+                Button("Exit without saving") {
+                    viewModel.exitWithoutSaving()
                 }
                 Button("Cancel", role: .cancel) { }
             case .completion:
