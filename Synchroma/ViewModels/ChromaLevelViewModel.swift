@@ -26,29 +26,23 @@ class ChromaLevelViewModel: ObservableObject {
     @Published var alertType: AlertType = .options
 
     // MARK: - Instance Properties
-    let resetDuration: CGFloat = 0.1
-    let solvingTransitionDuration: CGFloat = 1
-
     private(set) var gridModel: ChromaModel
     weak var delegate: ChromaLevelDelegate?
 
+    // Constants
+    let resetDuration: CGFloat = 0.1
+    let solvingTransitionDuration: CGFloat = 1
     var primaryButtonText: String {
-        if gridModel.isStarted {
-            if gridModel.isCompleted {
-                return "Play again"
-            } else {
-                return "Continue"
-            }
-        }
+        guard !gridModel.isStarted
+        else { return gridModel.isCompleted ? "Play again" : "Continue" }
         return "Play"
     }
     var descriptionText: String {
-        if gridModel.isStarted {
-            if gridModel.isCompleted {
-                return "You've completed this chroma!"
-            } else {
-                return "You've started this chroma, but you haven't completed it yet."
-            }
+        guard !gridModel.isStarted
+        else {
+            return gridModel.isCompleted ?
+            "You've completed this chroma!" :
+            "You've started this chroma, but you haven't completed it yet."
         }
         return "This is a new chroma!"
     }
@@ -118,11 +112,8 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     func restartLevel() {
-        if gridModel.isStarted {
-            resetAndRestart()
-        } else {
-            startLevel()
-        }
+        if gridModel.isStarted { resetAndRestart() }
+        else { startLevel() }
     }
     
     func select(index: GridIndex) {
