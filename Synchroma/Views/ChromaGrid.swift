@@ -43,9 +43,9 @@ struct ChromaGrid: View {
                 .scaleEffect(selectionScale)
                 .rotationEffect(rotationAngle)
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
-            if isLocked && !viewModel.isComplete && viewModel.isSolving {
+            if isLocked && !viewModel.isComplete && viewModel.isInPlayState {
                 dotOverlay
-                    .opacity(viewModel.isSolving ? 1 : 0)
+                    .opacity(viewModel.isInPlayState ? 1 : 0)
             }
         }
     }

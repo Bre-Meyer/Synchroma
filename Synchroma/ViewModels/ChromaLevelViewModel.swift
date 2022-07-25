@@ -12,15 +12,18 @@ class ChromaLevelViewModel: ObservableObject {
         case delete
     }
     // MARK: - Published Properties
-    @Published var activeGrid: [[RGBColor?]]
+    // States
     @Published var isComplete = false
-    @Published var isActive = false
-    @Published var isSolving = false
+    @Published var isDoneAnimating = false
+    @Published var isInPlayState = false
     @Published var isPresentingAlert = false
+    @Published var shouldDismiss = false
+
+    // Level variables
+    @Published var activeGrid: [[RGBColor?]]
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
     @Published var alertType: AlertType = .options
-    @Published var shouldDismiss = false
 
     // MARK: - Instance Properties
     let resetDuration: CGFloat = 0.1
@@ -29,7 +32,6 @@ class ChromaLevelViewModel: ObservableObject {
     private(set) var gridModel: ChromaModel
     weak var delegate: ChromaLevelDelegate?
 
-    var gridIsEnabled: Bool { isActive && !isComplete }
     var primaryButtonText: String {
         if gridModel.isStarted {
             if gridModel.isCompleted {
@@ -93,7 +95,7 @@ class ChromaLevelViewModel: ObservableObject {
 
     func primaryButtonTapped() {
         withAnimation(.easeInOut(duration: solvingTransitionDuration)) {
-            isSolving.toggle()
+            isInPlayState.toggle()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + solvingTransitionDuration) {
             if !self.gridModel.isStarted {
@@ -107,7 +109,7 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     func continueLevel() {
-        isActive = true
+        isDoneAnimating = true
         gridModel.isStarted = true
     }
 
@@ -124,7 +126,7 @@ class ChromaLevelViewModel: ObservableObject {
     }
     
     func select(index: GridIndex) {
-        guard isActive && !isComplete else { return }
+        guard isDoneAnimating && !isComplete else { return }
         if gridModel.lockedIndexes.contains(index) {
             selectedIndex = index
             DispatchQueue.main.asyncAfter(deadline: .now() + resetDuration) { [weak self] in
@@ -189,7 +191,7 @@ class ChromaLevelViewModel: ObservableObject {
 
     // MARK: - Private functions
     private func resetAndRestart() {
-        isActive = false
+        isDoneAnimating = false
         var animationDelay: CGFloat = 0
         let animationDuration: CGFloat = 0.5
         let pauseAmount: CGFloat = 0.1
@@ -204,7 +206,7 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     private func shuffleGrid() {
-        isActive = false
+        isDoneAnimating = false
         let shuffledGrid = getShuffledGrid()
 
         // animate cells disapearing
@@ -231,7 +233,7 @@ class ChromaLevelViewModel: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + animationDelay) { [weak self] in
             withAnimation(.easeInOut(duration: 1)) {
                 self?.moves = 0
-                self?.isActive = true
+                self?.isDoneAnimating = true
                 self?.gridModel.isStarted = true
             }
         }

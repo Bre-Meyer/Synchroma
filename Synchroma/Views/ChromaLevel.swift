@@ -20,15 +20,15 @@ struct ChromaLevel: View {
 
     var body: some View {
         VStack(alignment: .trailing) {
-            if viewModel.isSolving {
+            if viewModel.isInPlayState {
                 optionsButton
                     .padding(.horizontal, 20)
                     .padding(.bottom, 40)
-                    .opacity(viewModel.isActive ? 1 : 0)
+                    .opacity(viewModel.isDoneAnimating ? 1 : 0)
             }
             ChromaGrid(viewModel: viewModel)
                 .frame(maxHeight: .infinity, alignment: .top)
-            if !viewModel.isSolving {
+            if !viewModel.isInPlayState {
                 previewMenu
                     .padding(.bottom, 40)
             }
