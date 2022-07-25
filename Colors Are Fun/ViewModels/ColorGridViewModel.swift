@@ -15,7 +15,7 @@ class ColorGridViewModel: ObservableObject {
 
     // MARK: - Init
     init() {
-        self.gridModel = MockData.colorGrid3
+        self.gridModel = .random(rows: 5, colums: 5)
         self.activeGrid = gridModel.solvedGrid
     }
 
