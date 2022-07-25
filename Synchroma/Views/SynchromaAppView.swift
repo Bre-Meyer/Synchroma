@@ -29,7 +29,7 @@ struct SynchromaAppView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Image("SynchromaLogo")
+                    Image(viewModel.navBarImage)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                 }
@@ -45,7 +45,7 @@ struct SynchromaAppView: View {
 
     private var noChromasLabel: some View {
         (Text("Looks like you haven't started any chromas yet. Tap ") +
-         Text(Image(systemName: viewModel.constants.newChromaImageName)) +
+         Text(Image(systemName: viewModel.newChromaImageName)) +
          Text(" to get started."))
         .font(.title)
         .multilineTextAlignment(.center)
@@ -53,7 +53,7 @@ struct SynchromaAppView: View {
     }
 
     private var newGridButton: some View {
-        Image(systemName: viewModel.constants.newChromaImageName)
+        Image(systemName: viewModel.newChromaImageName)
             .resizable()
             .aspectRatio(contentMode: .fit)
             .foregroundColor(.primary)
@@ -80,7 +80,7 @@ struct SynchromaAppView: View {
                                 newGridButton
                             }
                         }
-                        .clipShape(RoundedRectangle(cornerRadius: viewModel.constants.cellRadius))
+                        .clipShape(RoundedRectangle(cornerRadius: viewModel.cellRadius))
                     }
                 }
             }

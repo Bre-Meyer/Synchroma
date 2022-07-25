@@ -1,31 +1,31 @@
 import SwiftUI
 
 class SynchromaAppViewModel: ObservableObject {
-    struct Constants {
-        let columns = 3
-        let cellRadius: CGFloat = 20
-        let newChromaImageName = "plus.square.dashed"
-    }
-    let constants = Constants()
-
+    // MARK: - App storage
     @AppStorage("savedChromaData") var savedChromaData = Data()
     @AppStorage("nextChromaData") var nextChromaData = Data()
-
-    @Published var savedChromas = [ChromaModel]()
-    @Published var nextChroma = ChromaModel.random()
-
-    @Published var chromaPreview: ChromaModel?
-    @Published var selectedIndex: Int?
 
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
+    // MARK: - Published properties
+    @Published var savedChromas = [ChromaModel]()
+    @Published var nextChroma = ChromaModel.random()
+    @Published var chromaPreview: ChromaModel?
+    @Published var selectedIndex: Int?
+
+    // MARK: - Instance properties
+    let columns = 3
+    let cellRadius: CGFloat = 20
+    let newChromaImageName = "plus.square.dashed"
+    let navBarImage = "SynchromaLogo"
     var savedChromasCollection: [[ChromaModel?]] {
         var modelsAndNil: [ChromaModel?] = savedChromas
         modelsAndNil.insert(nil, at: 0)
-        return modelsAndNil.chunked(into: constants.columns)
+        return modelsAndNil.chunked(into: columns)
     }
 
+    // MARK: - Public functions
     func appDidBackground() {
         saveData()
     }
@@ -47,6 +47,7 @@ class SynchromaAppViewModel: ObservableObject {
         chromaPreview = model
     }
 
+    // MARK: - Private functions
     private func saveData() {
         guard let savedChromas = try? encoder.encode(savedChromas),
               let nextChroma = try? encoder.encode(nextChroma)
@@ -64,6 +65,7 @@ class SynchromaAppViewModel: ObservableObject {
     }
 }
 
+// MARK: - ChromaLevelDelegate
 extension SynchromaAppViewModel: ChromaLevelDelegate {
     func saveChroma(_ model: ChromaModel, completion: @escaping () -> Void) {
         if let selectedIndex = selectedIndex {
