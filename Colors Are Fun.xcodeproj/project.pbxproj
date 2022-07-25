@@ -19,6 +19,7 @@
 		CC7A7804288CE198002C97DD /* ChromaLevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7803288CE198002C97DD /* ChromaLevelView.swift */; };
 		CC7A7808288CE873002C97DD /* ChromaLevelViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */; };
 		CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928C288E994600A12423 /* Array + Extensions.swift */; };
+		CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,6 +37,7 @@
 		CC7A7807288CE873002C97DD /* ChromaLevelViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevelViewModel.swift; sourceTree = "<group>"; };
 		CC7A7809288CFD09002C97DD /* Colors-Are-Fun-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Colors-Are-Fun-Info.plist"; sourceTree = SOURCE_ROOT; };
 		CC93928C288E994600A12423 /* Array + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array + Extensions.swift"; sourceTree = "<group>"; };
+		CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaThumbnail.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -113,6 +115,7 @@
 			children = (
 				CC0420CC28701F3A009A5F19 /* ContentView.swift */,
 				CC7A7803288CE198002C97DD /* ChromaLevelView.swift */,
+				CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -206,6 +209,7 @@
 				CC0420CD28701F3A009A5F19 /* ContentView.swift in Sources */,
 				CC7A77FD288CD19C002C97DD /* ChromaModel.swift in Sources */,
 				CC0420D928711D33009A5F19 /* MockData.swift in Sources */,
+				CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */,
 				CC93928D288E994600A12423 /* Array + Extensions.swift in Sources */,
 				CC7A7800288CD21F002C97DD /* Color + Extensions.swift in Sources */,
 				CC7A7802288CD24B002C97DD /* Animation + Extensions.swift in Sources */,
