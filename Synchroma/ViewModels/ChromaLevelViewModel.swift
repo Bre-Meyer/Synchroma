@@ -10,6 +10,7 @@ class ChromaLevelViewModel: ObservableObject {
         case options
         case completion
         case delete
+        case exit
     }
     // MARK: - Published Properties
     // States
@@ -67,24 +68,31 @@ class ChromaLevelViewModel: ObservableObject {
         isPresentingAlert = true
     }
 
-    func deleteChroma() {
-        delegate?.deleteChroma(gridModel)
-        isPresentingAlert = false
-        shouldDismiss = true
+    func openExitDialogue() {
+        alertType = .exit
+        isPresentingAlert = true
     }
 
-    func exitWithoutSaving() {
-        isPresentingAlert = false
-        shouldDismiss = true
+    func exit() {
+        if self.activeGrid == gridModel.savedGrid { dismissView() }
+        else { openExitDialogue() }
+    }
+
+    func deleteChroma() {
+        delegate?.deleteChroma(gridModel)
+        dismissView()
     }
 
     func saveAndExit() {
+        saveProgress()
+        dismissView()
+    }
+
+    func saveProgress() {
         gridModel.savedGrid = activeGrid
         gridModel.isCompleted = isComplete
         gridModel.movesTaken = moves
         delegate?.saveChroma(gridModel)
-        isPresentingAlert = false
-        shouldDismiss = true
     }
 
     func primaryButtonTapped() {
@@ -114,6 +122,11 @@ class ChromaLevelViewModel: ObservableObject {
     func restartLevel() {
         if gridModel.isStarted { resetAndRestart() }
         else { startLevel() }
+    }
+
+    func dismissView() {
+        isPresentingAlert = false
+        shouldDismiss = true
     }
     
     func select(index: GridIndex) {
@@ -148,11 +161,11 @@ class ChromaLevelViewModel: ObservableObject {
                 Button("Restart") {
                     self.restartLevel()
                 }
-                Button("Save and exit") {
+                Button("Save and Exit") {
                     self.saveAndExit()
                 }
-                Button("Exit without saving") {
-                    self.exitWithoutSaving()
+                Button("Exit") {
+                    self.exit()
                 }
                 Button("Cancel", role: .cancel) { }
             case .completion:
@@ -162,6 +175,10 @@ class ChromaLevelViewModel: ObservableObject {
             case .delete:
                 Button("Delete", role: .destructive) {
                     self.deleteChroma()
+                }
+            case .exit:
+                Button("Exit", role: .destructive) {
+                    self.dismissView()
                 }
             }
         }
@@ -176,6 +193,8 @@ class ChromaLevelViewModel: ObservableObject {
                 Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
             case .delete:
                 Text("Are you sure you want to delete this chroma?")
+            case .exit:
+                Text("Are you sure you want to exit without saving your progress?")
             }
         }
     }
