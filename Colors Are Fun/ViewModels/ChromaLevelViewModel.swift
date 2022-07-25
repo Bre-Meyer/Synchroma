@@ -2,6 +2,7 @@ import SwiftUI
 
 protocol ChromaLevelDelegate: AnyObject {
     func saveChroma(_ model: ChromaModel) -> Void
+    func deleteChroma(_ model: ChromaModel) -> Void
 }
 
 class ChromaLevelViewModel: ObservableObject {
@@ -42,7 +43,9 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     func deleteChroma() {
-        // do deletion here
+        delegate?.deleteChroma(gridModel)
+        isPresentingAlert = false
+        shouldDismiss = true
     }
 
     func exitWithoutSaving() {
@@ -98,6 +101,7 @@ class ChromaLevelViewModel: ObservableObject {
         }
     }
 
+    // MARK: - Private functions
     private func resetAndRestart() {
         isActive = false
         var animationDelay: CGFloat = 0
@@ -147,7 +151,6 @@ class ChromaLevelViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Private functions
     private func forEachUnlockedCell(do closure: (Int, Int) -> Void) {
         for row in activeGrid.indices {
             for column in activeGrid[row].indices {
