@@ -45,7 +45,7 @@ struct ChromaLevel: View {
             case .options:
                 Text("Moves made: \(viewModel.moves)")
             case .completion:
-                Text("Congratualations! You solved the chroma!")
+                Text("Congratualations! You solved the chroma!\nMoves made: \(viewModel.moves)")
             }
         })
         .background(.thinMaterial)
