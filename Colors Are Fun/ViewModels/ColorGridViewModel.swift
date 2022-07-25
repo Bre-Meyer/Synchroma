@@ -15,7 +15,7 @@ class ColorGridViewModel: ObservableObject {
 
     // MARK: - Init
     init() {
-        self.gridModel = MockData.colorGrid1
+        self.gridModel = MockData.colorGrid2
         self.activeGrid = gridModel.solvedGrid
     }
 

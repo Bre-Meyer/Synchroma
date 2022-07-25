@@ -17,4 +17,14 @@ struct MockData {
                                                            GridIndex(row: 0, column: 4),
                                                            GridIndex(row: 4, column: 0),
                                                            GridIndex(row: 4, column: 4)])
+    static let colorGrid2 = ColorGridModel(rows: 5,
+                                           columns: 5,
+                                           colorStops: GridColorStopModel(topLeft: RGBColor.random(),
+                                                                          topRight: RGBColor.random(),
+                                                                          bottomLeft: RGBColor.random(),
+                                                                          bottomRight: RGBColor.random()),
+                                           lockedIndexes: [GridIndex(row: 0, column: 0),
+                                                           GridIndex(row: 0, column: 4),
+                                                           GridIndex(row: 4, column: 0),
+                                                           GridIndex(row: 4, column: 4)])
 }
