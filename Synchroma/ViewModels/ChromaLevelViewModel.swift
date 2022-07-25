@@ -129,6 +129,48 @@ class ChromaLevelViewModel: ObservableObject {
         }
     }
 
+    func alertActions(for alertType: AlertType) -> some View {
+        Group {
+            switch alertType {
+            case .options:
+                Button("Delete chroma", role: .destructive) {
+                    self.openDeleteDialogue()
+                }
+                Button("Restart") {
+                    self.restartLevel()
+                }
+                Button("Save and exit") {
+                    self.saveAndExit()
+                }
+                Button("Exit without saving") {
+                    self.exitWithoutSaving()
+                }
+                Button("Cancel", role: .cancel) { }
+            case .completion:
+                Button("Save and exit") {
+                    self.saveAndExit()
+                }
+            case .delete:
+                Button("Delete", role: .destructive) {
+                    self.deleteChroma()
+                }
+            }
+        }
+    }
+
+    func alertMessage(for alertType: AlertType) -> some View {
+        Group {
+            switch alertType {
+            case .options:
+                Text("Moves made: \(self.moves)")
+            case .completion:
+                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
+            case .delete:
+                Text("Are you sure you want to delete this chroma?")
+            }
+        }
+    }
+
     // MARK: - Private functions
     private func resetAndRestart() {
         isActive = false
