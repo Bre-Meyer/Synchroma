@@ -33,7 +33,16 @@ struct ChromaModel: Hashable, Identifiable, Codable {
             ChromaColor.random()
         }
             .sorted { $0.hue < $1.hue }
-        return ChromaModel(rows: rows, columns: colums, colorStops: GridColorStopModel(topLeft: colorStops[0], topRight: colorStops[1], bottomLeft: colorStops[3], bottomRight: colorStops[2]), lockedIndexes: [GridIndex(row: 0, column: 0), GridIndex(row: 0, column: colums - 1), GridIndex(row: rows - 1, column: 0), GridIndex(row: rows - 1, column: colums - 1)])
+        return ChromaModel(rows: rows,
+                           columns: colums,
+                           colorStops: GridColorStopModel(topLeft: colorStops[0],
+                                                          topRight: colorStops[1],
+                                                          bottomLeft: colorStops[3],
+                                                          bottomRight: colorStops[2]),
+                           lockedIndexes: [GridIndex(row: 0, column: 0),
+                                           GridIndex(row: 0, column: colums - 1),
+                                           GridIndex(row: rows - 1, column: 0),
+                                           GridIndex(row: rows - 1, column: colums - 1)])
     }
 
     private static func solveGrid(rows: Int, columns: Int, colorStops: GridColorStopModel) -> [[ChromaColor]] {

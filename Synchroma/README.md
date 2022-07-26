@@ -30,13 +30,20 @@ Synchroma is a fun and relaxing puzzle game where the objective is to rearrange 
 
 ### App
 - `Synchroma.swift`
+  - This is the top-level structure for the app. All it does is set the first view of the app.
 
 ### Models
 - `ChromaColor.swift`
+  - A representation of a color using rgb values.
+  - `hue`: a computed variable representing the hue created by the rgb values
+  - `random()`: a static function that returns a new `ChromaColor` instance with random rgb values. `random()` will never return rgb values that represent white or black.
 - `ChromaModel.swift`
+  - A representation of a _chroma_. Uses linear interpolation to calculate the rgb values for a gradient. between four colors provided for the corners. 
+  - `random()`: a static function that returns a new `ChromaModel` instance. The new instance will contain a random `ChromaColor` for each of its color stops, 5 rows, 5 columns, and the corner tiles will be locked.
 
 ### ViewModels
 - `ChromaLevelViewModel.swift`
+  - The view model representing the state of a `ChromaLevel` view and it's associated `ChromaGrid`.
 - `SynchromaAppViewModel.swift`
 
 ### Views
