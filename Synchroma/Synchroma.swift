@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct Colors_Are_FunApp: App {
+struct Synchroma: App {
     var body: some Scene {
         WindowGroup {
             SynchromaAppView()
