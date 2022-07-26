@@ -25,4 +25,26 @@ Synchroma is a fun and relaxing puzzle game where the objective is to rearrange 
 - I think that's about it... It not a super complex app but I had fun doing it especially with the color maths. You just kinda solve color puzzles and they go on the homescreen.
 
 ## Documenation
-- I want to take this bullet to complain about writing documentation in a pdf instead of in doc comments... but whatever works I suppose. 
+- I want to take this bullet to complain about writing documentation in a pdf instead of in doc comments or actual XCode documentation or even a `.md` file... but whatever works I suppose. 
+- Synchroma is developed in SwiftUI and utilizes the MVVM design pattern as well as delegation.
+
+### App
+- `Synchroma.swift`
+
+### Models
+- `ChromaColor.swift`
+- `ChromaModel.swift`
+
+### ViewModels
+- `ChromaLevelViewModel.swift`
+- `SynchromaAppViewModel.swift`
+
+### Views
+- `SynchromaAppView.swift`
+- `ChromaGrid.swift`
+- `ChromaThumnail.swift`
+- `ChromaLevel.swift`
+
+### Extensions
+- `Color + Extensions.swift`
+- `Array + Extensions.swift`
