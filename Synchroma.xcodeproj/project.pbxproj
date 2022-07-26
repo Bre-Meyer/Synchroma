@@ -20,6 +20,7 @@
 		CC93928F288EAB9700A12423 /* ChromaThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC93928E288EAB9700A12423 /* ChromaThumbnail.swift */; };
 		CC939291288EB40100A12423 /* ChromaLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939290288EB40100A12423 /* ChromaLevel.swift */; };
 		CC939293288F24DB00A12423 /* SynchromaAppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC939292288F24DB00A12423 /* SynchromaAppViewModel.swift */; };
+		CCFFB82F288F92FD002C6EE8 /* README.pdf in Resources */ = {isa = PBXBuildFile; fileRef = CCFFB82E288F92FD002C6EE8 /* README.pdf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		CC939290288EB40100A12423 /* ChromaLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromaLevel.swift; sourceTree = "<group>"; };
 		CC939292288F24DB00A12423 /* SynchromaAppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynchromaAppViewModel.swift; sourceTree = "<group>"; };
 		CCFFB82D288F7BA4002C6EE8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		CCFFB82E288F92FD002C6EE8 /* README.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = README.pdf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +57,7 @@
 		CC0420BE28701F39009A5F19 = {
 			isa = PBXGroup;
 			children = (
+				CCFFB82E288F92FD002C6EE8 /* README.pdf */,
 				CC0420C928701F3A009A5F19 /* Synchroma */,
 				CC0420C828701F3A009A5F19 /* Products */,
 			);
@@ -190,6 +193,7 @@
 			files = (
 				CC0420D228701F40009A5F19 /* Preview Assets.xcassets in Resources */,
 				CC0420CF28701F40009A5F19 /* Assets.xcassets in Resources */,
+				CCFFB82F288F92FD002C6EE8 /* README.pdf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
