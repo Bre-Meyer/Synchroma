@@ -26,7 +26,7 @@ Synchroma is a fun and relaxing puzzle game where the objective is to rearrange 
 
 ## Documenation
 - I want to take this bullet to complain about writing documentation in a pdf instead of in doc comments or actual XCode documentation or even a `.md` file... but whatever works I suppose. 
-- Synchroma is developed in SwiftUI and utilizes the MVVM design pattern as well as delegation.
+- Synchroma is developed in SwiftUI and utilizes Combine, MVVM design patterns, dependency injection, and delegation.
 
 ### App
 - `Synchroma.swift`
@@ -38,20 +38,29 @@ Synchroma is a fun and relaxing puzzle game where the objective is to rearrange 
   - `hue`: a computed variable representing the hue created by the rgb values
   - `random()`: a static function that returns a new `ChromaColor` instance with random rgb values. `random()` will never return rgb values that represent white or black.
 - `ChromaModel.swift`
-  - A representation of a _chroma_. Uses linear interpolation to calculate the rgb values for a gradient. between four colors provided for the corners. 
+  - A representation of a _chroma_ puzzle. Uses linear interpolation to calculate the rgb values for a gradient. between four colors provided for the corners. 
   - `random()`: a static function that returns a new `ChromaModel` instance. The new instance will contain a random `ChromaColor` for each of its color stops, 5 rows, 5 columns, and the corner tiles will be locked.
-
-### ViewModels
-- `ChromaLevelViewModel.swift`
-  - The view model representing the state of a `ChromaLevel` view and it's associated `ChromaGrid`.
-- `SynchromaAppViewModel.swift`
 
 ### Views
 - `SynchromaAppView.swift`
+  - A view for the home screen collection. All logic provided by `SynchromaAppViewModel`
 - `ChromaGrid.swift`
+  - A view that displays the playable puzzle grid of a _chroma_. All logic is sourced from `ChromaLevelViewModel`, which is depency injected.
 - `ChromaThumnail.swift`
+ - A view that displays an uneditable color grid. A grid of type `[[ChromaColor?]]` is injected to provide necessary data.
 - `ChromaLevel.swift`
+ - A view that displays the puzzle interface for a _chroma_. A `ChromaModel` and a `ChromaLevelDelegate` are injected to create a `ChromaLevelViewModel`, which provides the logic and state changes for the view.
+
+### ViewModels
+- `ChromaLevelViewModel.swift`
+  - The view model representing the state of a `ChromaLevel` view and it's associated `ChromaGrid`. Includes logic for presenting alerts, shuffling the grid, managing the play state, swapping tiles, etc.
+  - Does not handle saving directly. Instead, passes the responsibility of saving data to a delegate.
+- `SynchromaAppViewModel.swift`
+  - The view model representing the state of a `SynchromaAppView`. Includes properties for the _chroma_ collection and the next _chroma_ to present. Includes logic for saving and deleting _chromas_ to and from app storage.
+  - conforms to `ChromaLevelDelegate` to handle save progress on a `ChromaLevel`
 
 ### Extensions
 - `Color + Extensions.swift`
+  - Adds functionality to intialize a SwiftUI `Color` from an optional `ChromaColor`
 - `Array + Extensions.swift`
+  - Adds functionality to split an array into an array of arrays of a particular size. Useful for grids or collection style views.
