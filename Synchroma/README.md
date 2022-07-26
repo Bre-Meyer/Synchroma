@@ -16,6 +16,13 @@ Synchroma is a fun and relaxing puzzle game where the objective is to rearrange 
 - While solving an incomplete _chroma_, you can view the amount of moves taken so far at any time by using the 􀄀 button to access the Options menu.
 - The Options menu also gives you the ability to delete the _chroma_, restart the puzzle, save your progress, and exit to the home screen. Confirmation dialogues will present for deleting the _chroma_, exiting with unsaved progress, and when you save your progress without exiting to the homescreen.
 - Exiting to the homescreen from an incomplete _chroma_ with saved progress will add a thumbnail for the incomplete _chroma_ to your homescreen collection. Tapping this thumbnail will present the detail view where you can continue solving the _chroma_.
+- The homescreen collection will display your _chroma_ thumbnails in rows of three, with the 􀴥 button in the left-most position in the top-most row. 
+- The last row of the collection will resize the thumnails to fill the availble space if there are less than three thumbnails. 
+- New _chromas_ will be added to the position directly to the right of the 􀴥 button.
+- As your _chroma_ collection get larger, the view will be able to scroll to accomodate.
+- You can use the 􀴥 button at any time to generate a new _chroma_ to add to your collection. Remember, if you return from the detail view of the new _chroma_ to the homescreen without deleting the _chroma_, the same _chroma_ will present in the detail view of the 􀴥 button until you delete it. This is so if you accidentally hit back on a particularly pretty _chroma_ all is not lost and you can still play that level.
+- Synchroma has persistent storage. You can exit the app and when you next return, your _chroma_ collection will be in the same state of the time it was last saved or a _chroma_ was removed from the collection.
+- I think that's about it... It not a super complex app but I had fun doing it especially with the color maths. You just kinda solve color puzzles and they go on the homescreen.
 
 ## Documenation
-
+- I want to take this bullet to complain about writing documentation in a pdf instead of in doc comments... but whatever works I suppose. 
