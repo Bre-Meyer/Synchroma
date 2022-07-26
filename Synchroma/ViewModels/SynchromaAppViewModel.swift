@@ -40,6 +40,7 @@ class SynchromaAppViewModel: ObservableObject {
             saveData()
         }
         chromaPreview = nextChroma
+        selectedIndex = nil
     }
 
     func presentChroma(_ model: ChromaModel) {
@@ -70,6 +71,7 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
     func saveChroma(_ model: ChromaModel, completion: @escaping () -> Void) {
         if let selectedIndex = selectedIndex {
             savedChromas[selectedIndex] = model
+            self.selectedIndex = nil
         } else {
             savedChromas.insert(model, at: 0)
         }

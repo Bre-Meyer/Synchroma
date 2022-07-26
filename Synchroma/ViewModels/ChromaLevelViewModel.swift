@@ -118,6 +118,7 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     private func saveProgress() {
+        gridModel.isStarted = true
         gridModel.savedGrid = activeGrid
         gridModel.isCompleted = isComplete
         gridModel.movesTaken = moves
@@ -158,7 +159,7 @@ class ChromaLevelViewModel: ObservableObject {
 
     private func startPlayState() {
         withAnimation(.easeInOut(duration: solvingTransitionDuration)) {
-            isInPlayState.toggle()
+            isInPlayState = true
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + solvingTransitionDuration) {
             if !self.gridModel.isStarted {

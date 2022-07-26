@@ -9,10 +9,10 @@ struct ChromaLevel: View {
     }
 
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel: ChromaLevelViewModel
+    @StateObject var viewModel: ChromaLevelViewModel
 
     init(model: ChromaModel, delegate: ChromaLevelDelegate) {
-        viewModel = ChromaLevelViewModel(model, delegate: delegate)
+        self._viewModel = .init(wrappedValue: ChromaLevelViewModel(model, delegate: delegate))
     }
 
     var body: some View {
