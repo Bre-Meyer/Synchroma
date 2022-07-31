@@ -74,6 +74,8 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
             self.selectedIndex = nil
         } else {
             savedChromas.insert(model, at: 0)
+            selectedIndex = 0
+            nextChroma = .random()
         }
         saveData()
         completion()
