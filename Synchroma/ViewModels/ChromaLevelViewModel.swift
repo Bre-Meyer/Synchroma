@@ -82,26 +82,6 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     // MARK: - Private functions
-    // Dialogues
-    private func openOptionsDialogue() {
-        alertType = .options
-        isPresentingAlert = true
-    }
-
-    private func openDeleteDialogue() {
-        alertType = .delete
-        isPresentingAlert = true
-    }
-
-    private func openExitDialogue() {
-        alertType = .exit
-        isPresentingAlert = true
-    }
-
-    private func openSaveDialogue() {
-        alertType = .save
-        isPresentingAlert = true
-    }
 
     // MARK: Play state
     private func exit() {
@@ -169,6 +149,7 @@ class ChromaLevelViewModel: ObservableObject {
                                  column: firstWrongIndex % gridModel.rows),
                     GridIndex(row: secondWrongIndex / gridModel.rows,
                                  column: secondWrongIndex % gridModel.rows)]
+            moves += 2
         }
     }
 
@@ -317,6 +298,7 @@ class ChromaLevelViewModel: ObservableObject {
         case delete
         case exit
         case save
+        case hint
     }
 
     func alertMessage(for alertType: AlertType) -> some View {
@@ -332,6 +314,8 @@ class ChromaLevelViewModel: ObservableObject {
                 Text("Are you sure you want to exit without saving your progress?")
             case .save:
                 Text("Your progress has been saved!")
+            case .hint:
+                Text("Are you sure you want a hint? Showing a hint will add 2 moves to your move count.")
             }
         }
     }
@@ -346,8 +330,8 @@ class ChromaLevelViewModel: ObservableObject {
                 Button("Restart") {
                     self.restartLevel()
                 }
-                Button("Get Hint") {
-                    self.getHint()
+                Button("Get hint") {
+                    self.openHintDialogue()
                 }
                 Button("Save") {
                     self.saveProgress()
@@ -373,7 +357,36 @@ class ChromaLevelViewModel: ObservableObject {
                 }
             case .save:
                 Button("Ok", role: .cancel) { }
+            case .hint:
+                Button("Show hint") {
+                    self.getHint()
+                }
             }
         }
+    }
+
+    private func openOptionsDialogue() {
+        alertType = .options
+        isPresentingAlert = true
+    }
+
+    private func openDeleteDialogue() {
+        alertType = .delete
+        isPresentingAlert = true
+    }
+
+    private func openExitDialogue() {
+        alertType = .exit
+        isPresentingAlert = true
+    }
+
+    private func openSaveDialogue() {
+        alertType = .save
+        isPresentingAlert = true
+    }
+
+    private func openHintDialogue() {
+        alertType = .hint
+        isPresentingAlert = true
     }
 }
