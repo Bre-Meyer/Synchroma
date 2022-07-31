@@ -19,6 +19,7 @@ class ChromaLevelViewModel: ObservableObject {
     @Published var selectedIndex: GridIndex?
     @Published var moves = 0
     @Published var alertType: AlertType = .options
+    @Published var hint: [GridIndex]?
 
     // MARK: - Instance Properties
     private(set) var gridModel: ChromaModel
@@ -77,6 +78,7 @@ class ChromaLevelViewModel: ObservableObject {
         } else {
             selectedIndex = index
         }
+        hint = nil
     }
 
     // MARK: - Private functions
@@ -141,6 +143,33 @@ class ChromaLevelViewModel: ObservableObject {
     private func restartLevel() {
         if gridModel.isStarted { resetAndRestart() }
         else { startLevel() }
+    }
+
+    private func getHint() {
+        let flatMap = activeGrid.flatMap { $0 }
+        let enumeratedMap = flatMap.enumerated()
+        var firstWrongIndex: Int?
+        for (index, color) in enumeratedMap {
+            if gridModel.solvedGrid.flatMap({ $0 })[index] != color {
+                firstWrongIndex = index
+                break
+            }
+        }
+        var secondWrongIndex: Int?
+        if let firstWrongIndex = firstWrongIndex,
+           let firstWrongColor = flatMap[firstWrongIndex]{
+            secondWrongIndex = gridModel.solvedGrid
+                .flatMap({ $0 })
+                .firstIndex(of: firstWrongColor)
+        }
+
+        if let firstWrongIndex = firstWrongIndex,
+        let secondWrongIndex = secondWrongIndex{
+            hint = [GridIndex(row: firstWrongIndex / gridModel.rows,
+                                 column: firstWrongIndex % gridModel.rows),
+                    GridIndex(row: secondWrongIndex / gridModel.rows,
+                                 column: secondWrongIndex % gridModel.rows)]
+        }
     }
 
     private func dismissView() {
@@ -316,6 +345,9 @@ class ChromaLevelViewModel: ObservableObject {
                 }
                 Button("Restart") {
                     self.restartLevel()
+                }
+                Button("Get Hint") {
+                    self.getHint()
                 }
                 Button("Save") {
                     self.saveProgress()
