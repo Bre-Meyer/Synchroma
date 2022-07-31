@@ -18,9 +18,9 @@ struct ChromaColor: Hashable, Codable {
         case red:
             return (greenDecimal - blueDecimal) / (maxDecimal - minDecimal)
         case green:
-            return (blueDecimal - redDecimal) / (maxDecimal - minDecimal)
+            return 2 + (blueDecimal - redDecimal) / (maxDecimal - minDecimal)
         default:
-            return (redDecimal + greenDecimal) / (maxDecimal - minDecimal)
+            return 4 + (redDecimal + greenDecimal) / (maxDecimal - minDecimal)
         }
     }
 
