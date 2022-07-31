@@ -128,8 +128,10 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     private func continueLevel() {
-        isDoneAnimating = true
-        gridModel.isStarted = true
+        withAnimation(.easeInOut(duration: 1)) {
+            isDoneAnimating = true
+            gridModel.isStarted = true
+        }
     }
 
     private func startLevel() {

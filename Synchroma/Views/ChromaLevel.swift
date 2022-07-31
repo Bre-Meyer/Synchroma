@@ -3,7 +3,7 @@ import SwiftUI
 struct ChromaLevel: View {
     private struct Constants {
         static let solvingTransitionDuration: CGFloat = 1
-        static let optionMenuIcon = "chevron.down.square"
+        static let optionMenuIcon = "line.3.horizontal.circle"
         static let backButtonText = "Back"
         static let deleteButtonText = "Delete"
     }
@@ -16,20 +16,19 @@ struct ChromaLevel: View {
     }
 
     var body: some View {
-        VStack(alignment: .trailing) {
-            if viewModel.isInPlayState {
-                levelOptionsButton
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 40)
-                    .opacity(viewModel.isDoneAnimating ? 1 : 0)
-            }
+        VStack(spacing: 0) {
             ChromaGrid(viewModel: viewModel)
-                .frame(maxHeight: .infinity, alignment: .top)
-            if !viewModel.isInPlayState {
-                previewOptionsMenu
-                    .padding(.bottom, 40)
+            Group {
+                if viewModel.isInPlayState {
+                    levelOptionsButton
+                        .opacity(viewModel.isDoneAnimating ? 1 : 0)
+                } else {
+                    previewOptionsMenu
+                }
             }
+            .padding(.vertical, 40)
         }
+        .frame(maxHeight: .infinity)
         .alert(viewModel.alertType.rawValue.capitalized,
                isPresented: $viewModel.isPresentingAlert,
                presenting: viewModel.alertType,
