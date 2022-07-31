@@ -72,6 +72,9 @@ struct SynchromaAppView: View {
                         Group {
                             if let model = chromaModel {
                                 ChromaThumbnail(grid: model.savedGrid)
+                                    .overlay(RoundedRectangle(cornerRadius: viewModel.cellRadius)
+                                        .stroke(lineWidth: 4)
+                                        .foregroundColor(model.isCompleted ? .primary : .gray))
                                     .onTapGesture {
                                         viewModel.presentChroma(model)
                                     }
