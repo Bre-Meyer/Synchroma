@@ -72,10 +72,11 @@ extension SynchromaAppViewModel: ChromaLevelDelegate {
         if let selectedIndex = selectedIndex {
             savedChromas[selectedIndex] = model
             self.selectedIndex = nil
+        } else if let index = savedChromas.firstIndex(where: { $0.colorStops == model.colorStops }) {
+            savedChromas[index] = model
         } else {
             savedChromas.insert(model, at: 0)
             selectedIndex = 0
-            nextChroma = .random()
         }
         saveData()
         completion()
