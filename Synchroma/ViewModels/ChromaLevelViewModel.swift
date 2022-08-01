@@ -28,6 +28,7 @@ class ChromaLevelViewModel: ObservableObject {
     // Constants
     let resetDuration: CGFloat = 0.1
     let solvingTransitionDuration: CGFloat = 1
+    let hintPenalty = 2
     var primaryButtonText: String {
         guard !gridModel.isStarted
         else { return gridModel.isCompleted ? "Play again" : "Continue" }
@@ -140,7 +141,7 @@ class ChromaLevelViewModel: ObservableObject {
         hint = [firstIndex, secondIndex].map { index in
             GridIndex(row: index / gridModel.rows, column: index % gridModel.columns)
         }
-        moves += 2
+        moves += hintPenalty
     }
 
     private func dismissView() {
@@ -295,9 +296,9 @@ class ChromaLevelViewModel: ObservableObject {
         Group {
             switch alertType {
             case .options:
-                Text("Moves made: \(self.moves)")
+                Text("Moves made: \(moves)")
             case .completion:
-                Text("Congratualations! You solved the chroma!\nMoves made: \(self.moves)")
+                Text("Congratualations! You solved the chroma!\nMoves made: \(moves)")
             case .delete:
                 Text("Are you sure you want to delete this chroma?")
             case .exit:
@@ -305,7 +306,7 @@ class ChromaLevelViewModel: ObservableObject {
             case .save:
                 Text("Your progress has been saved!")
             case .hint:
-                Text("Are you sure you want a hint? Showing a hint will add 2 moves to your move count.")
+                Text("Are you sure you want a hint? Showing a hint will add \(hintPenalty) moves to your move count.")
             }
         }
     }
