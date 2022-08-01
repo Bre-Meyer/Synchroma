@@ -68,9 +68,11 @@ struct SynchromaAppView: View {
         VStack(alignment: .leading) {
             ForEach(viewModel.savedChromasCollection, id: \.self) { row in
                 HStack {
-                    ForEach(row, id: \.self) { chromaModel in
+                    ForEach(0 ..< viewModel.columns, id: \.self) { columnIndex in
                         Group {
-                            if let model = chromaModel {
+                            if !row.indices.contains(columnIndex) {
+                                Color.clear
+                            } else if let model = row[columnIndex] {
                                 ChromaThumbnail(grid: model.savedGrid)
                                     .overlay(RoundedRectangle(cornerRadius: viewModel.cellRadius)
                                         .stroke(lineWidth: 4)
@@ -78,8 +80,7 @@ struct SynchromaAppView: View {
                                     .onTapGesture {
                                         viewModel.presentChroma(model)
                                     }
-                            }
-                            else {
+                            } else {
                                 newGridButton
                             }
                         }
