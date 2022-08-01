@@ -200,14 +200,14 @@ class ChromaLevelViewModel: ObservableObject {
         let pauseAmount: CGFloat = 0.1
 
         forEachUnlockedCell { row, column in
-            withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+            withAnimation(.easeIn(duration: animationDuration).delay(animationDelay)) {
                 activeGrid[row][column] = nil
             }
             animationDelay += pauseAmount
         }
         // animate cells reappearing in shuffled order
         forEachUnlockedCell { row, column in
-            withAnimation(.linear(duration: animationDuration).delay(animationDelay)) {
+            withAnimation(.easeIn(duration: animationDuration).delay(animationDelay)) {
                 activeGrid[row][column] = shuffledGrid[row][column]
             }
             animationDelay += pauseAmount
@@ -269,12 +269,12 @@ class ChromaLevelViewModel: ObservableObject {
         let color1 = activeGrid[b.row][b.column]
         let color2 = activeGrid[a.row][a.column]
 
-        withAnimation(.linear(duration: 0.2)) {
+        withAnimation(.easeIn(duration: 0.2)) {
             activeGrid[a.row][a.column] = nil
             activeGrid[b.row][b.column] = nil
         }
 
-        withAnimation(.linear(duration: 0.5).delay(0.2)) {
+        withAnimation(.easeIn(duration: 0.5).delay(0.2)) {
             activeGrid[a.row][a.column] = color1
             activeGrid[b.row][b.column] = color2
         }

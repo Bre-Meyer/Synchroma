@@ -29,17 +29,20 @@ struct ChromaGrid: View {
     private func colorCell(for gridIndex: GridIndex, isSelected: Bool, isLocked: Bool) -> some View {
         let pulseAnimation: Animation = isSelected && !isLocked ? .linear(duration: 1.0).repeatForever() : .easeInOut(duration: viewModel.resetDuration)
         let selectionScale: CGFloat = isSelected && !isLocked ? 0.6 : 1
+        let emptyColorScale: CGFloat = getColor(at: gridIndex) == nil ? .zero : 1
+        let hintBorderWidth: CGFloat = viewModel.hint?.contains(gridIndex) == true ? 4 : .zero
         let rotationAngle: Angle = isSelected && isLocked ? .degrees(15) : .zero
 
         return ZStack(alignment: .center) {
-            getColor(at: gridIndex)
+            Color(getColor(at: gridIndex))
                 .onTapGesture {
                     viewModel.select(index: gridIndex)
                 }
                 .scaleEffect(selectionScale)
+                .scaleEffect(emptyColorScale)
                 .rotationEffect(rotationAngle)
                 .animation(pulseAnimation, value: viewModel.selectedIndex)
-                .border(.white, width: viewModel.hint?.contains(gridIndex) == true ? 4 : 0)
+                .border(.white, width: hintBorderWidth)
             if isLocked && !viewModel.isComplete && viewModel.isInPlayState {
                 dotOverlay
                     .opacity(viewModel.isInPlayState ? 1 : 0)
@@ -47,8 +50,8 @@ struct ChromaGrid: View {
         }
     }
 
-    private func getColor(at index: GridIndex) -> some View {
-        Color(viewModel.activeGrid[index.row][index.column])
+    private func getColor(at index: GridIndex) -> ChromaColor? {
+        viewModel.activeGrid[index.row][index.column]
     }
 }
 
