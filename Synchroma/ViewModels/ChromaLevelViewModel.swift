@@ -126,14 +126,13 @@ class ChromaLevelViewModel: ObservableObject {
     }
 
     private func getHint() {
-        if let (firstIndex, color) = activeGrid
+        if let (firstIndex, color) = gridModel.solvedGrid
             .flatMap({ $0 })
             .enumerated()
             .first(where: { (index, color) in
-                color != nil && gridModel.solvedGrid.flatMap({ $0 })[index] != color
+                activeGrid.flatMap({ $0 })[index] != color
             }),
-           let color = color,
-           let secondIndex = gridModel.solvedGrid
+           let secondIndex = activeGrid
             .flatMap({ $0 })
             .firstIndex(of: color) {
             hint = [firstIndex, secondIndex].map {
